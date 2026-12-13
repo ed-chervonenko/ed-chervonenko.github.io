@@ -662,7 +662,7 @@
     margin-bottom: 20px;
 }
 .os-career {
-    --project-height: clamp(62px, 11.6dvh, 118px);
+    --project-height: clamp(80px, min(15.4dvh, 13cqw), 150px);
     --card-gap: clamp(8px, 1.65dvh, 18px);
 }
 .os-career .os-page-heading {
@@ -692,7 +692,7 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: clamp(10px, 1.45cqw, 20px);
-    min-height: calc((4 * var(--project-height)) / 3 + var(--card-gap));
+    min-height: calc(var(--project-height) + var(--card-gap));
     padding: 14px 0;
     list-style: none;
     cursor: pointer;
@@ -764,6 +764,7 @@ span.os-company-logo {
 }
 .os-projects-grid {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--card-gap);
 }
 .os-projects-grid .os-project {
@@ -1422,9 +1423,6 @@ span.os-company-logo {
     .os-work-meta {
         gap: 3px;
     }
-    .os-projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
     .os-projects-grid .os-project {
         gap: 9px;
         padding-right: 9px;
@@ -1509,9 +1507,6 @@ span.os-company-logo {
     }
     .os-talks .os-project-heading h2 {
         font-size: 18px;
-    }
-    .os-projects-grid {
-        grid-template-columns: minmax(0, 1fr);
     }
     .os-role,
     .os-disclaimer {
@@ -1803,9 +1798,6 @@ span.os-company-logo {
     }
     .os-career .os-page-heading h1 {
         font-size: 20px;
-    }
-    .os-projects-grid {
-        grid-template-columns: minmax(0, 1fr);
     }
     .os-work:not([open]) .os-work-meta > span:first-child,
     .os-company-logo {

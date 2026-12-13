@@ -353,6 +353,7 @@ function SkillsPage() {
 
 function CareerPage() {
     const { t } = useLang();
+    const projects = t.projectCards.items.filter(({ slug }) => slug !== 'center-instrument');
     return (
         <div className="os-career">
             <PageHeading title={t.experience.label} />
@@ -389,7 +390,7 @@ function CareerPage() {
                 <section id="projects" tabIndex={-1} aria-labelledby="projects-title">
                     <h2 id="projects-title">{t.projectCards.title}</h2>
                     <div className="os-projects-grid">
-                        {t.projectCards.items.map((project) => (
+                        {projects.map((project) => (
                             <a className="os-project" key={project.slug} href={`#projects/${project.slug}`}>
                                 <ProjectCover project={project} />
                                 <div className="os-project-text">
