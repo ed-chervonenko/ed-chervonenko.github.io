@@ -11,6 +11,7 @@ type Lang = 'en' | 'ru';
 interface Stat {
     number: string;
     label: string;
+    profileLabel?: string;
 }
 
 interface SkillGroup {
@@ -29,6 +30,9 @@ export interface WorkItem {
 }
 
 export interface ProjectItem {
+    slug: 'partyside' | 'manipula' | 'center-instrument' | '6seniors';
+    summary: string;
+    contribution: string;
     icon?: ReactNode;
     title: string;
     role: string;
@@ -54,6 +58,7 @@ interface PriceItem {
 }
 
 interface ContactItem {
+    quick?: boolean;
     icon: ReactNode;
     label: string;
     value: string;
@@ -152,6 +157,8 @@ const ICONS = {
 
 export interface Translations {
     nav: {
+        home: string;
+        more: string;
         about: string;
         skills: string;
         experience: string;
@@ -161,6 +168,8 @@ export interface Translations {
     };
     hero: {
         badge: string;
+        role: string;
+        resume: string;
         name: string;
         firstName: string;
         lastName: string;
@@ -194,6 +203,9 @@ export interface Translations {
     };
     projectCards: {
         title: string;
+        featured: string;
+        all: string;
+        contribution: string;
         items: ProjectItem[];
     };
     talks: TalkItem[];
@@ -210,6 +222,7 @@ export interface Translations {
     };
     contact: {
         label: string;
+        quick: string;
         title: string;
         desc: string;
         items: ContactItem[];
@@ -231,26 +244,30 @@ const JS_MENTORING_STREAM = { href: 'https://www.youtube.com/live/W2y0QlShyd0', 
 const SIX_SENIORS_CHANNEL = 'https://www.youtube.com/@6seniors';
 
 const getContactItems = (telegramChannelLabel: string): ContactItem[] => [
-    { icon: ICONS.send, label: 'Telegram', value: '@ed_chervonenko', href: 'https://t.me/ed_chervonenko' },
-    { icon: ICONS.megaphone, label: telegramChannelLabel, value: '@edcore_blog', href: 'https://t.me/edcore_blog' },
+    { quick: true, icon: ICONS.send, label: 'Telegram', value: '@ed_chervonenko', href: 'https://t.me/ed_chervonenko' },
+    { quick: true, icon: ICONS.megaphone, label: telegramChannelLabel, value: '@edcore_blog', href: 'https://t.me/edcore_blog' },
     { icon: null, label: 'Twitch', value: 'EdCore_Ra1n', href: 'https://www.twitch.tv/EdCore_Ra1n' },
     { icon: null, label: 'Instagram', value: '@ed_chervonenko', href: 'https://www.instagram.com/ed_chervonenko/' },
-    { icon: ICONS.gitBranch, label: 'GitHub', value: 'github.com/ed-chervonenko', href: 'https://github.com/ed-chervonenko' },
+    { quick: true, icon: ICONS.gitBranch, label: 'GitHub', value: 'github.com/ed-chervonenko', href: 'https://github.com/ed-chervonenko' },
     { icon: ICONS.mail, label: 'Email', value: 'ed.chervonenko@gmail.com', href: 'mailto:ed.chervonenko@gmail.com' }
 ];
 
 const translations: Record<Lang, Translations> = {
     en: {
         nav: {
+            home: 'Profile',
+            more: 'More',
             about: 'About',
             skills: 'Tech Stack',
-            experience: 'Career',
+            experience: 'Experience',
             talks: 'Talks',
             mentoring: 'Mentoring',
             contact: 'Contact'
         },
         hero: {
             badge: 'Available for work',
+            role: 'Fullstack Developer & Team Lead',
+            resume: 'Resume',
             name: 'Eduard Chervonenko',
             firstName: 'Eduard',
             lastName: 'Chervonenko',
@@ -279,8 +296,8 @@ const translations: Record<Lang, Translations> = {
             ),
             p3: (
                 <>
-                    I graduated with <strong>honors</strong> in Computer Science and Information Technology in 2024. Beyond coding, I enjoy mentoring junior developers
-                    and establishing good engineering practices in teams.
+                    I graduated with <strong>honors</strong> in Computer Science and Information Technology in 2024. Beyond coding, I enjoy mentoring junior developers and establishing good
+                    engineering practices in teams.
                 </>
             ),
             speakingAndMentoring: (
@@ -293,10 +310,10 @@ const translations: Record<Lang, Translations> = {
                 </>
             ),
             stats: [
-                { number: '4+', label: 'Years of experience' },
-                { number: '10+', label: 'Projects shipped' },
+                { number: '4+', label: 'Years of experience', profileLabel: 'years' },
+                { number: '10+', label: 'Projects shipped', profileLabel: 'projects' },
                 { number: '2', label: 'Teams led' },
-                { number: '15+', label: 'People mentored' }
+                { number: '15+', label: 'People mentored', profileLabel: 'mentees' }
             ]
         },
         skills: {
@@ -359,8 +376,14 @@ const translations: Record<Lang, Translations> = {
         },
         projectCards: {
             title: 'Projects',
+            featured: 'Featured projects',
+            all: 'All projects',
+            contribution: 'My contribution',
             items: [
                 {
+                    slug: 'partyside',
+                    summary: 'Browser games',
+                    contribution: 'I build the frontend and backend for real-time games. Players create a room and share a code so friends can join from their browsers.',
                     icon: <img src={PARTYSIDE.icon} alt="" width="40" height="40" />,
                     title: PARTYSIDE.title,
                     role: 'Fullstack Developer',
@@ -370,14 +393,32 @@ const translations: Record<Lang, Translations> = {
                     link: PARTYSIDE.url
                 },
                 {
+                    slug: 'manipula',
+                    summary: 'Bot MVP in one week',
+                    contribution: 'I led the team through the first release. Clients can book appointments in Telegram, and salon staff can manage the schedule in the admin panel.',
                     icon: <img src={manipulaLogo} alt="" width="40" height="40" />,
                     title: 'ManipulA',
-                    role: 'TeamLead',
+                    role: 'Team Lead',
                     period: 'Dec 2025 — Present',
                     desc: 'Telegram bot for a massage salon with booking, scheduling and admin panel. MVP launched in one week with a full team workflow.',
                     tags: ['NestJS', 'React', 'PostgreSQL', 'Docker', 'Telegram Bot API']
                 },
                 {
+                    slug: 'center-instrument',
+                    summary: 'Online tool store',
+                    contribution:
+                        'I designed the storefront architecture and lead the engineering team. I built the catalog, cart and checkout and automated XLSX imports with validation and SKU-based updates.',
+                    icon: <img src={centerInstrumentLogo} alt="" width="40" height="40" />,
+                    title: 'Center-Instrument',
+                    role: 'Fullstack Developer / Team Lead',
+                    period: 'Feb 2026 — Present',
+                    desc: 'Online industrial tool store for individual and business customers.',
+                    tags: ['Next.js', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL']
+                },
+                {
+                    slug: '6seniors',
+                    summary: 'JavaScript mentoring',
+                    contribution: 'I host live coding sessions and show how to build a fullstack application step by step, from JavaScript fundamentals to React and NestJS.',
                     icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
                     title: '6Seniors · JS Mentoring from Scratch',
                     role: 'Mentor',
@@ -429,6 +470,7 @@ const translations: Record<Lang, Translations> = {
         },
         contact: {
             label: 'Contact',
+            quick: 'Quick access',
             title: "Let's work together",
             desc: 'Open to new opportunities, freelance projects, and interesting collaborations.',
             items: getContactItems('Telegram Channel')
@@ -439,15 +481,19 @@ const translations: Record<Lang, Translations> = {
     },
     ru: {
         nav: {
+            home: 'Профиль',
+            more: 'Ещё',
             about: 'Обо мне',
             skills: 'Стек',
-            experience: 'Карьера',
-            talks: 'Выступления',
+            experience: 'Опыт',
+            talks: 'Доклады',
             mentoring: 'Менторинг',
             contact: 'Контакты'
         },
         hero: {
             badge: 'Открыт к работе',
+            role: 'Fullstack-разработчик и тимлид',
+            resume: 'Резюме',
             name: 'Эдуард Червоненко',
             firstName: 'Эдуард',
             lastName: 'Червоненко',
@@ -470,8 +516,8 @@ const translations: Record<Lang, Translations> = {
             p2: <>Начал программировать в 16 лет и не останавливался. С тех пор работал на всех уровнях — от pixel-perfect UI до архитектуры бэкенда и настройки CI/CD.</>,
             p3: (
                 <>
-                    Окончил с <strong>отличием</strong> направление «Информатика и вычислительная техника» в 2024 году. Помимо кода, мне нравится менторить джунов и выстраивать инженерные
-                    практики в командах.
+                    Окончил с <strong>отличием</strong> направление «Информатика и вычислительная техника» в 2024 году. Помимо кода, мне нравится менторить джунов и выстраивать инженерные практики в
+                    командах.
                 </>
             ),
             speakingAndMentoring: (
@@ -484,10 +530,10 @@ const translations: Record<Lang, Translations> = {
                 </>
             ),
             stats: [
-                { number: '4+', label: 'Лет опыта' },
-                { number: '10+', label: 'Проектов' },
+                { number: '4+', label: 'Лет опыта', profileLabel: 'года опыта' },
+                { number: '10+', label: 'Проектов', profileLabel: 'проектов' },
                 { number: '2', label: 'Команды, которыми руководил' },
-                { number: '15+', label: 'Людей, которых менторил' }
+                { number: '15+', label: 'Людей, которых менторил', profileLabel: 'учеников' }
             ]
         },
         skills: {
@@ -550,8 +596,14 @@ const translations: Record<Lang, Translations> = {
         },
         projectCards: {
             title: 'Проекты',
+            featured: 'Избранные проекты',
+            all: 'Все проекты',
+            contribution: 'Мой вклад',
             items: [
                 {
+                    slug: 'partyside',
+                    summary: 'Игры в браузере',
+                    contribution: 'Разрабатываю клиент и сервер для игр в реальном времени. Игрок создаёт комнату и делится кодом с друзьями, чтобы они могли подключиться в браузере.',
                     icon: <img src={PARTYSIDE.icon} alt="" width="40" height="40" />,
                     title: PARTYSIDE.title,
                     role: 'Fullstack Developer',
@@ -561,14 +613,32 @@ const translations: Record<Lang, Translations> = {
                     link: PARTYSIDE.url
                 },
                 {
+                    slug: 'manipula',
+                    summary: 'MVP бота за неделю',
+                    contribution: 'Руководил командой при запуске первой версии. Клиенты записываются через Telegram, а сотрудники салона управляют расписанием в админ-панели.',
                     icon: <img src={manipulaLogo} alt="" width="40" height="40" />,
                     title: 'ManipulA',
-                    role: 'TeamLead',
+                    role: 'Тимлид',
                     period: 'Дек 2025 — н.в.',
                     desc: 'Telegram-бот для массажного салона с бронированием, расписанием и админ-панелью. MVP запущен за неделю.',
                     tags: ['NestJS', 'React', 'PostgreSQL', 'Docker', 'Telegram Bot API']
                 },
                 {
+                    slug: 'center-instrument',
+                    summary: 'Интернет-магазин',
+                    contribution:
+                        'Спроектировал архитектуру магазина и руковожу командой разработки. Реализовал каталог, корзину и оформление заказа. Автоматизировал импорт из XLSX с проверкой данных и обновлением по SKU.',
+                    icon: <img src={centerInstrumentLogo} alt="" width="40" height="40" />,
+                    title: 'Центр-Инструмент',
+                    role: 'Fullstack-разработчик и тимлид',
+                    period: 'Фев 2026 — н.в.',
+                    desc: 'Интернет-магазин промышленного инструмента для частных клиентов и компаний.',
+                    tags: ['Next.js', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL']
+                },
+                {
+                    slug: '6seniors',
+                    summary: 'Менторинг по JavaScript',
+                    contribution: 'Провожу прямые эфиры с разбором кода и показываю, как собрать fullstack-приложение шаг за шагом, от основ JavaScript до React и NestJS.',
                     icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
                     title: '6Seniors · JS-менторинг с нуля',
                     role: 'Ментор',
@@ -620,6 +690,7 @@ const translations: Record<Lang, Translations> = {
         },
         contact: {
             label: 'Контакты',
+            quick: 'Быстрый доступ',
             title: 'Давайте работать вместе',
             desc: 'Открыт к новым возможностям, фрилансу и интересным коллаборациям.',
             items: getContactItems('Telegram-канал')

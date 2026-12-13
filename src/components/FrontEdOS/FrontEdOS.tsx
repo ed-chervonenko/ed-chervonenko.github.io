@@ -1,22 +1,37 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
-import { useLang, type Translations } from '@/Context/LangContext';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLang, type ProjectItem, type Translations } from '@/Context/LangContext';
 import { useTheme } from '@/Context/ThemeContext';
-import { PARTYSIDE } from '@/constants/projects';
-import ParticleCanvas from '@/components/Background/ParticleCanvas';
 import TechnologyIcon from '@/components/TechnologyIcon/TechnologyIcon';
 import portrait from '@/assets/me.jpg';
+import partyPreview from '@/assets/partyside-preview.jpg';
 import './FrontEdOS.css';
 
-const SECTIONS = ['home', 'about', 'skills', 'experience', 'talks', 'mentoring', 'contact'] as const;
-type Section = (typeof SECTIONS)[number];
 const RESUME_URL = 'https://drive.google.com/drive/folders/1KZ_eu9n9IdUYwfX7PUSVSgQC4hz5nBMp';
-const SECTION_FILES: Record<Section, string> = { home: 'about.me', about: 'about', skills: 'tech-stack', experience: 'career', talks: 'talks', mentoring: 'mentoring', contact: 'contact' };
-const readSection = (): Section => {
-    const value = window.location.hash.slice(1);
-    if (value === 'projects') return 'experience';
-    return SECTIONS.includes(value as Section) ? (value as Section) : 'home';
+const DOCK = ['home', 'projects', 'experience', 'talks', 'mentoring', 'more'] as const;
+const MORE = ['about', 'skills', 'talks', 'mentoring', 'contact'] as const;
+const FILES = {
+    home: 'portfolio',
+    projects: 'projects',
+    experience: 'career',
+    talks: 'talks',
+    mentoring: 'mentoring',
+    more: 'more',
+    about: 'about',
+    skills: 'tech-stack',
+    contact: 'contact'
 };
+type Section = keyof typeof FILES;
+
+function sectionLabel(section: Section, t: Translations) {
+    return section === 'projects' ? t.projectCards.title : t.nav[section];
+}
+
+function readRoute() {
+    const hash = window.location.hash.slice(1);
+    const [page, slug] = hash.split('/');
+    const section: Section = Object.prototype.hasOwnProperty.call(FILES, page) ? (page as Section) : 'home';
+    return { section, slug: section === 'projects' ? slug : undefined };
+}
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
     return (
@@ -27,9 +42,26 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 }
 
 function Folder({ section }: { section: Section }) {
-    const gradientId = useId();
     const icons: Record<Section, ReactNode> = {
-        home: <path d="m3 10 9-7 9 7v10H3zm6 10v-7h6v7" />,
+        home: (
+            <>
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+            </>
+        ),
+        projects: (
+            <>
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M3 9h18M10 9v11" />
+            </>
+        ),
+        more: (
+            <g fill="currentColor" stroke="none">
+                <circle cx="5" cy="12" r="1.8" />
+                <circle cx="12" cy="12" r="1.8" />
+                <circle cx="19" cy="12" r="1.8" />
+            </g>
+        ),
         about: (
             <>
                 <circle cx="12" cy="7" r="4" />
@@ -66,21 +98,10 @@ function Folder({ section }: { section: Section }) {
         )
     };
     return (
-        <span className={`os-folder os-folder--${section}`} aria-hidden="true">
-            <svg className="os-folder-shape" viewBox="0 0 56 48" fill="none" focusable="false">
-                <defs>
-                    <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-                        <stop className="os-folder-gradient-start" />
-                        <stop className="os-folder-gradient-end" offset="1" />
-                    </linearGradient>
-                </defs>
-                <path d="M10 2h10a6 6 0 0 1 5.4 3.4L28 10h18a9 9 0 0 1 9 9v19a9 9 0 0 1-9 9H10a9 9 0 0 1-9-9V11a9 9 0 0 1 9-9Z" fill={`url(#${gradientId})`} />
+        <span className="os-folder" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                {icons[section]}
             </svg>
-            <span className="os-folder-mark">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    {icons[section]}
-                </svg>
-            </span>
         </span>
     );
 }
@@ -208,76 +229,79 @@ function PageHeading({ label, title }: { label?: string; title: string }) {
     );
 }
 
+function ProjectCover({ project }: { project: ProjectItem }) {
+    return (
+        <span className={`os-cover os-cover--${project.slug}`} aria-hidden="true">
+            {project.slug === 'partyside' ? <img src={partyPreview} alt="" width="1280" height="800" /> : project.icon}
+        </span>
+    );
+}
+
 function HomePage() {
-    const { t, lang } = useLang();
-    const ru = lang === 'ru';
-    const quickLinks = [
-        { title: 'Telegram', value: '@ed_chervonenko', href: 'https://t.me/ed_chervonenko' },
-        { title: ru ? 'Telegram-канал' : 'Telegram Channel', value: '@edcore_blog', href: 'https://t.me/edcore_blog' },
-        { title: 'GitHub', value: 'ed-chervonenko', href: 'https://github.com/ed-chervonenko' },
-        { title: 'CV / Resume', value: 'Google Drive', href: RESUME_URL }
-    ];
+    const { t } = useLang();
     return (
         <div className="os-home">
-            <div className="os-home-main">
-                <span className="os-status">
-                    <span />
-                    {t.hero.badge}
-                </span>
-                <div className="os-profile">
-                    <div className="os-avatar">
-                        <img src={portrait} alt={t.hero.name} width="160" height="160" />
+            <div className="os-profile">
+                <div className="os-intro">
+                    <p className="os-profile-role">{t.hero.role}</p>
+                    <h1 id="os-page-title">
+                        {t.hero.firstName} <span>{t.hero.lastName}</span>
+                    </h1>
+                    <div className="os-profile-stats">
+                        {t.about.stats.map(
+                            (stat) =>
+                                stat.profileLabel && (
+                                    <span key={stat.label}>
+                                        <strong>{stat.number}</strong> {stat.profileLabel}
+                                    </span>
+                                )
+                        )}
                     </div>
-                    <div>
-                        <span className="os-eyebrow">FULLSTACK / TEAMLEAD / {t.hero.mentorRole}</span>
-                        <h1 id="os-page-title">
-                            <span>{t.hero.firstName}</span> <span className="os-name-accent">{t.hero.lastName}</span>
-                        </h1>
-                    </div>
-                </div>
-                <p className="os-home-description">{t.hero.desc}</p>
-                <Tags items={['React', 'TypeScript', 'Next.js', 'NestJS']} />
-                <div className="os-actions">
-                    <a href="#experience" className="os-shortcut">
-                        <Folder section="experience" />
-                        {t.nav.experience}
-                        <Arrow />
-                    </a>
-                    <a href="#talks" className="os-shortcut">
-                        <Folder section="talks" />
-                        {t.nav.talks}
-                        <Arrow />
-                    </a>
-                </div>
-            </div>
-            <aside className="os-quick-access" aria-label={ru ? 'Быстрый доступ' : 'Quick access'}>
-                <div className="os-eyebrow">{ru ? 'Быстрый доступ' : 'Quick access'}</div>
-                <ExternalLink className="os-project-shortcut" href={PARTYSIDE.url}>
-                    <img className="os-game-icon" src={PARTYSIDE.icon} alt="" width="44" height="44" />
-                    <div>
-                        <strong>{PARTYSIDE.title}</strong>
-                        <span>{PARTYSIDE.description[lang]}</span>
-                    </div>
-                    <Arrow diagonal />
-                </ExternalLink>
-                <div className="os-quick-links">
-                    {quickLinks.map((link) => (
-                        <ExternalLink href={link.href} key={link.title}>
-                            <ContactIcon href={link.href} />
-                            <div>
-                                <span>{link.title}</span>
-                                <strong>{link.value}</strong>
-                            </div>
-                            <Arrow diagonal />
+                    <div className="os-actions">
+                        <a className="os-button os-button--primary" href="#contact">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+                                <path d="m3 10 18-7-7 18-4-7-7-4zm7 4L21 3" />
+                            </svg>
+                            {t.hero.cta}
+                        </a>
+                        <ExternalLink className="os-button" href={RESUME_URL}>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8M8 16h8" />
+                            </svg>
+                            {t.hero.resume}
                         </ExternalLink>
+                    </div>
+                </div>
+                <a className="os-portrait" href="#about" aria-label={t.nav.about}>
+                    <img src={portrait} width="320" height="320" alt={t.hero.name} />
+                    <span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="m7 8-5 4 5 4m10-8 5 4-5 4M14.5 4l-5 16" />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+            <section className="os-featured" aria-labelledby="featured-title">
+                <div className="os-subheading">
+                    <h2 id="featured-title">{t.projectCards.featured}</h2>
+                    <a className="os-text-link" href="#projects">
+                        {t.projectCards.all}
+                        <Arrow />
+                    </a>
+                </div>
+                <div className="os-teasers">
+                    {t.projectCards.items.slice(0, 2).map((project) => (
+                        <a className="os-teaser" href={`#projects/${project.slug}`} key={project.slug}>
+                            <ProjectCover project={project} />
+                            <span className="os-teaser-text">
+                                <strong>{project.title}</strong>
+                                <span>{project.summary}</span>
+                            </span>
+                            <Arrow diagonal />
+                        </a>
                     ))}
                 </div>
-                <a href="#contact" className="os-all-links os-shortcut">
-                    <Folder section="contact" />
-                    {t.nav.contact}
-                    <Arrow />
-                </a>
-            </aside>
+            </section>
         </div>
     );
 }
@@ -329,12 +353,6 @@ function SkillsPage() {
 
 function CareerPage() {
     const { t } = useLang();
-    const projectsRef = useRef<HTMLElement>(null);
-
-    useEffect(() => {
-        if (window.location.hash === '#projects') projectsRef.current?.scrollIntoView();
-    }, []);
-
     return (
         <>
             <div className="os-career-heading">
@@ -373,69 +391,104 @@ function CareerPage() {
                     </article>
                 ))}
             </div>
-            <section className="os-career-projects" id="projects" ref={projectsRef} aria-labelledby="os-projects-title">
-                <h2 id="os-projects-title">{t.projectCards.title}</h2>
-                <CareerProjects />
+        </>
+    );
+}
+
+function ProjectsPage() {
+    const { t } = useLang();
+    return (
+        <>
+            <PageHeading title={t.projectCards.title} />
+            <div className="os-projects-grid">
+                {t.projectCards.items.map((project) => (
+                    <a className="os-project" key={project.slug} href={`#projects/${project.slug}`}>
+                        <ProjectCover project={project} />
+                        <div className="os-project-content">
+                            <span className="os-project-meta">{project.period}</span>
+                            <div className="os-project-heading">
+                                <h2>{project.title}</h2>
+                                <Arrow />
+                            </div>
+                            <span className="os-role">{project.role}</span>
+                            <p>{project.desc}</p>
+                            <Tags items={project.tags} />
+                        </div>
+                    </a>
+                ))}
+            </div>
+        </>
+    );
+}
+
+function ProjectPage({ project }: { project: ProjectItem }) {
+    const { t, lang } = useLang();
+    const action = project.slug === '6seniors' ? 'YouTube' : lang === 'ru' ? 'Открыть проект' : 'Visit project';
+    return (
+        <>
+            <a className="os-text-link os-back" href="#projects">
+                <Arrow />
+                {t.projectCards.all}
+            </a>
+            <div className="os-case">
+                <div>
+                    <PageHeading title={project.title} />
+                    <span className="os-role">
+                        {project.role} · {project.period}
+                    </span>
+                    <p>{project.desc}</p>
+                    <h2>{t.projectCards.contribution}</h2>
+                    <p>{project.contribution}</p>
+                    <Tags items={project.tags} />
+                    {project.link && (
+                        <ExternalLink className="os-button os-button--primary" href={project.link}>
+                            {action}
+                            <Arrow diagonal />
+                        </ExternalLink>
+                    )}
+                </div>
+                <ProjectCover project={project} />
+            </div>
+        </>
+    );
+}
+
+function MorePage() {
+    const { t } = useLang();
+    return (
+        <>
+            <PageHeading title={t.nav.more} />
+            <div className="os-more">
+                {MORE.map((section) => (
+                    <a className={`os-section-link os-nav--${section}`} key={section} href={`#${section}`}>
+                        <Folder section={section} />
+                        {sectionLabel(section, t)}
+                        <Arrow />
+                    </a>
+                ))}
+            </div>
+            <section className="os-quick-access">
+                <h2>{t.contact.quick}</h2>
+                <ContactLinks quick />
             </section>
         </>
     );
 }
 
-function CareerProjects() {
-    const { t, lang } = useLang();
-    const reduceMotion = useReducedMotion();
-    return (
-        <div className="os-projects-grid">
-            {t.projectCards.items.map((project) => {
-                const Card = project.link ? motion.a : motion.article;
-                return (
-                    <Card
-                        className="os-project"
-                        key={project.title}
-                        href={project.link}
-                        target={project.link ? '_blank' : undefined}
-                        rel={project.link ? 'noopener noreferrer' : undefined}
-                        aria-label={project.link ? `${project.title} — ${lang === 'ru' ? 'открыть в новой вкладке' : 'open in a new tab'}` : undefined}
-                        whileHover={project.link && !reduceMotion ? { y: -4 } : undefined}
-                        transition={{ type: 'spring', stiffness: 350, damping: 26 }}
-                    >
-                        <span className="os-project-meta">{project.period}</span>
-                        <div className="os-project-heading">
-                            {project.icon && (
-                                <span className="os-project-icon" aria-hidden="true">
-                                    {project.icon}
-                                </span>
-                            )}
-                            <h3>{project.title}</h3>
-                            {project.link && <Arrow diagonal />}
-                        </div>
-                        <span className="os-role">{project.role}</span>
-                        <p>{project.desc}</p>
-                        <Tags items={project.tags} />
-                    </Card>
-                );
-            })}
-        </div>
-    );
-}
-
 function TalksPage() {
     const { t, lang } = useLang();
-    const reduceMotion = useReducedMotion();
     return (
         <div className="os-talks-page">
             <PageHeading title={t.nav.talks} />
             <div className="os-talks">
                 {t.talks.map((talk, index) => (
-                    <motion.a
+                    <a
                         className="os-project"
                         key={talk.href}
                         href={talk.href}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${talk.title} — ${lang === 'ru' ? 'открыть в новой вкладке' : 'open in a new tab'}`}
-                        whileHover={reduceMotion ? undefined : { y: -4 }}
-                        transition={{ type: 'spring', stiffness: 350, damping: 26 }}
                     >
                         <div className="os-video-preview">
                             <img src={`https://img.youtube.com/vi/${talk.videoId}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
@@ -456,7 +509,7 @@ function TalksPage() {
                             <p>{talk.desc}</p>
                             <Tags items={talk.tags} />
                         </div>
-                    </motion.a>
+                    </a>
                 ))}
             </div>
         </div>
@@ -503,28 +556,33 @@ function MentoringPage() {
     );
 }
 
+function ContactLinks({ quick = false }: { quick?: boolean }) {
+    const { t } = useLang();
+    const items = quick ? t.contact.items.filter((item) => item.quick) : t.contact.items;
+    const contacts = [...items, { label: t.hero.resume, value: 'Google Drive', href: RESUME_URL }];
+    return (
+        <div className="os-contacts">
+            {contacts.map((contact) => (
+                <ExternalLink href={contact.href} className={`os-contact-link${contact.href === RESUME_URL ? ' os-contact-link--resume' : ''}`} key={contact.label}>
+                    <ContactIcon href={contact.href} />
+                    <div>
+                        <span>{contact.label}</span>
+                        <strong>{contact.value}</strong>
+                    </div>
+                    <Arrow diagonal />
+                </ExternalLink>
+            ))}
+        </div>
+    );
+}
+
 function ContactPage() {
     const { t } = useLang();
-    const contacts = [
-        ...t.contact.items,
-        { icon: null, label: 'CV / Resume', value: 'Google Drive', href: RESUME_URL }
-    ];
     return (
         <>
             <PageHeading label={t.contact.label} title={t.contact.title} />
             <p className="os-contact-description">{t.contact.desc}</p>
-            <div className="os-contacts">
-                {contacts.map((contact) => (
-                    <ExternalLink href={contact.href} className={`os-contact-link${contact.href === RESUME_URL ? ' os-contact-link--resume' : ''}`} key={contact.label}>
-                        <ContactIcon href={contact.href} />
-                        <div>
-                            <span>{contact.label}</span>
-                            <strong>{contact.value}</strong>
-                        </div>
-                        <Arrow diagonal />
-                    </ExternalLink>
-                ))}
-            </div>
+            <ContactLinks />
         </>
     );
 }
@@ -534,151 +592,114 @@ const PAGES: Record<Section, () => ReactNode> = {
     about: AboutPage,
     skills: SkillsPage,
     experience: CareerPage,
+    projects: ProjectsPage,
     talks: TalksPage,
     mentoring: MentoringPage,
-    contact: ContactPage
+    contact: ContactPage,
+    more: MorePage
 };
 
-function Desktop() {
+export default function FrontEdOS() {
     const { t, lang, toggleLang } = useLang();
     const { theme, toggleTheme } = useTheme();
-    const reduceMotion = useReducedMotion();
-    const [active, setActive] = useState<Section>(readSection);
-    const contentRef = useRef<HTMLDivElement>(null);
+    const [{ section, slug }, setRoute] = useState(readRoute);
+    const contentRef = useRef<HTMLElement>(null);
     const navigated = useRef(false);
     const ru = lang === 'ru';
-    const sectionLabel = (section: Section) => (section === 'home' ? (ru ? 'Главная' : 'Home') : t.nav[section]);
-    const index = SECTIONS.indexOf(active);
-    const CurrentPage = PAGES[active];
+    const project = slug ? t.projectCards.items.find((item) => item.slug === slug) : undefined;
+    const CurrentPage = PAGES[section];
+    const pageTitle = project?.title ?? sectionLabel(section, t);
+    const pageKey = project?.slug ?? section;
 
     useEffect(() => {
         const onHashChange = () => {
             if (window.location.hash === '#os-document') return;
             navigated.current = true;
-            setActive(readSection());
-            if (window.location.hash !== '#projects') window.scrollTo({ top: 0, behavior: 'instant' });
+            setRoute(readRoute());
         };
         window.addEventListener('hashchange', onHashChange);
         return () => window.removeEventListener('hashchange', onHashChange);
     }, []);
+
+    useLayoutEffect(() => {
+        if (!navigated.current) return;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        contentRef.current?.focus({ preventScroll: true });
+    }, [pageKey]);
+
     useEffect(() => {
         document.documentElement.lang = lang;
-        document.title = `${t.hero.name} — ${active === 'home' ? 'Fullstack Developer' : t.nav[active]}`;
-    }, [lang, active, t]);
+        document.title = `${t.hero.name} — ${section === 'home' ? 'Fullstack Developer' : pageTitle}`;
+    }, [lang, section, pageTitle, t.hero.name]);
+
     useEffect(() => {
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#070a12' : '#f0f4ff');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#081124' : '#e3efff');
     }, [theme]);
-    const focusPage = () => {
-        if (navigated.current) contentRef.current?.focus({ preventScroll: true });
-    };
 
     return (
         <div className="os-shell">
-            <ParticleCanvas />
+            <div className="os-backdrop" aria-hidden="true" />
             <a
                 className="os-skip-link"
                 href="#os-document"
                 onClick={(event) => {
                     event.preventDefault();
-                    document.getElementById('os-document')?.focus();
+                    contentRef.current?.focus();
                 }}
             >
                 {ru ? 'Перейти к содержимому' : 'Skip to content'}
             </a>
-            <div className="os-workspace">
-                <div className="os-desktop">
-                    <aside className="os-sidebar">
-                        <nav className="os-dock" aria-label={ru ? 'Папки портфолио' : 'Portfolio folders'}>
-                            {SECTIONS.map((section) => (
-                                <a className={`os-dock-item${active === section ? ' is-active' : ''}`} href={`#${section}`} key={section} aria-current={active === section ? 'page' : undefined}>
-                                    <Folder section={section} />
-                                    <span>{sectionLabel(section)}</span>
-                                </a>
-                            ))}
-                            <ExternalLink className="os-dock-item" href={PARTYSIDE.url}>
-                                <img className="os-game-icon" src={PARTYSIDE.icon} alt="" width="44" height="44" />
-                                <span>{PARTYSIDE.title}</span>
-                            </ExternalLink>
-                        </nav>
-                        <div className="os-desktop-settings">
-                            <div className="os-controls">
-                                <button type="button" onClick={toggleLang} aria-label={ru ? 'Switch to English' : 'Переключить на русский'}>
-                                    {ru ? 'EN' : 'RU'}
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={toggleTheme}
-                                    aria-label={ru ? (theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему') : theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                                >
-                                    <svg className="os-theme-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                                        <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" />
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                    </aside>
-                    <main className="os-window" id="os-document" tabIndex={-1} aria-label={sectionLabel(active)}>
-                        <div className="os-titlebar">
-                            <div className="os-window-dots" aria-hidden="true">
-                                <span />
-                                <span />
-                                <span />
-                            </div>
-                            <div className="os-window-path">
-                                <span>eduard</span>
-                                <span>/</span>
-                                <span>{ru && active === 'mentoring' ? t.nav.mentoring.toLowerCase() : SECTION_FILES[active]}</span>
-                            </div>
-                            <span className="os-titlebar-label">{sectionLabel(active)}</span>
-                        </div>
-                        <AnimatePresence mode="wait" initial={false}>
-                            <motion.div
-                                key={active}
-                                className="os-document-content"
-                                ref={contentRef}
-                                tabIndex={-1}
-                                aria-labelledby="os-page-title"
-                                initial={{ opacity: 0, y: reduceMotion ? 0 : 24, scale: reduceMotion ? 1 : 0.985 }}
-                                animate={{ opacity: 1, y: 0, scale: 1 }}
-                                exit={{ opacity: 0, y: reduceMotion ? 0 : -10, scale: reduceMotion ? 1 : 0.995 }}
-                                transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 280, damping: 28, mass: 0.8 }}
-                                onAnimationComplete={focusPage}
-                            >
-                                <CurrentPage />
-                            </motion.div>
-                        </AnimatePresence>
-                        <div className="os-window-footer">
-                            <span className="os-document-position">
-                                {String(index + 1).padStart(2, '0')} / 07 <span>{sectionLabel(active)}</span>
-                            </span>
-                            <a href="#home" className="os-return-folder">
-                                <Folder section="home" />
-                                <span>{ru ? 'Главная' : 'Home'}</span>
-                            </a>
-                        </div>
-                    </main>
-                </div>
-                <footer className="os-system-footer">
-                    <span>{t.footer.copy}</span>
-                    <span className="os-status">
+            <div className="os-window">
+                <header className="os-titlebar">
+                    <div className="os-window-dots" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                    </div>
+                    <div className="os-window-path" aria-hidden="true">
+                        <span>eduard / </span>
+                        <b>{project?.slug ?? FILES[section]}</b>
+                    </div>
+                    <a className="os-status" href="#contact">
                         <span />
                         {t.hero.badge}
-                    </span>
-                    <ExternalLink href={RESUME_URL}>
-                        CV / Resume
-                        <Arrow diagonal />
-                    </ExternalLink>
-                </footer>
+                    </a>
+                    <div className="os-controls">
+                        <button type="button" onClick={toggleLang} aria-label={ru ? 'Switch to English' : 'Переключить на русский'}>
+                            {ru ? 'EN' : 'RU'}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={toggleTheme}
+                            aria-label={ru ? (theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему') : theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                        >
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                                <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" />
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+                <nav className="os-dock" aria-label={ru ? 'Папки портфолио' : 'Portfolio folders'}>
+                    {DOCK.map((item) => (
+                        <a
+                            className={`os-dock-item os-nav--${item}`}
+                            href={`#${item}`}
+                            key={item}
+                            aria-current={section === item ? 'page' : undefined}
+                            data-child={item === 'more' && MORE.some((child) => child === section) ? section : undefined}
+                        >
+                            <Folder section={item} />
+                            <span>{sectionLabel(item, t)}</span>
+                        </a>
+                    ))}
+                </nav>
+                <main ref={contentRef} className="os-document-content" id="os-document" tabIndex={-1} aria-labelledby="os-page-title">
+                    <div className="os-page" key={pageKey}>
+                        {project ? <ProjectPage project={project} /> : <CurrentPage />}
+                    </div>
+                </main>
             </div>
         </div>
-    );
-}
-
-export default function FrontEdOS() {
-    return (
-        <MotionConfig reducedMotion="user">
-            <Desktop />
-        </MotionConfig>
     );
 }
