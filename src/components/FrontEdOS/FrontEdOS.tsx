@@ -6,15 +6,19 @@ import ParticleCanvas from '@/components/Background/ParticleCanvas';
 import { PARTYSIDE } from '@/constants/projects';
 import portrait from '@/assets/me.jpg';
 import partyPreview from '@/assets/partyside-preview.jpg';
+import centerInstrumentPreview from '@/assets/center-instrument-preview.jpg';
 import './FrontEdOS.css';
 
 const RESUME_URL = 'https://drive.google.com/drive/folders/1KZ_eu9n9IdUYwfX7PUSVSgQC4hz5nBMp';
+const FEATURED_PREVIEWS: Partial<Record<ProjectItem['slug'], string>> = {
+    partyside: partyPreview,
+    'center-instrument': centerInstrumentPreview
+};
 const FILES = {
     home: 'portfolio',
     about: 'about',
     skills: 'tech-stack',
     experience: 'career',
-    projects: 'projects',
     talks: 'talks',
     mentoring: 'mentoring',
     contact: 'contact'
@@ -22,15 +26,12 @@ const FILES = {
 type Section = keyof typeof FILES;
 const DOCK = Object.keys(FILES) as Section[];
 
-function sectionLabel(section: Section, t: Translations) {
-    return section === 'projects' ? t.projectCards.title : t.nav[section];
-}
-
-function readRoute() {
+function readRoute(): { section: Section; anchor?: 'projects'; slug?: string } {
     const hash = window.location.hash.slice(1);
     const [page, slug] = hash.split('/');
+    if (page === 'projects') return { section: 'experience', anchor: 'projects', slug };
     const section: Section = Object.prototype.hasOwnProperty.call(FILES, page) ? (page as Section) : 'home';
-    return { section, slug: section === 'projects' ? slug : undefined };
+    return { section };
 }
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -47,12 +48,6 @@ function Folder({ section }: { section: Section }) {
             <>
                 <circle cx="12" cy="8" r="4" />
                 <path d="M4 21a8 8 0 0 1 16 0" />
-            </>
-        ),
-        projects: (
-            <>
-                <rect x="3" y="4" width="18" height="16" rx="2" />
-                <path d="M3 9h18M10 9v11" />
             </>
         ),
         about: (
@@ -222,16 +217,17 @@ function PageHeading({ label, title }: { label?: string; title: string }) {
     );
 }
 
-function ProjectCover({ project }: { project: ProjectItem }) {
+function ProjectCover({ project, preview }: { project: ProjectItem; preview?: string }) {
     return (
         <span className={`os-cover os-cover--${project.slug}`} aria-hidden="true">
-            {project.slug === 'partyside' ? <img src={partyPreview} alt="" width="1280" height="800" /> : project.icon}
+            {preview ? <img className="os-preview" src={preview} alt="" width="1280" height="800" /> : project.icon}
         </span>
     );
 }
 
 function HomePage() {
     const { t } = useLang();
+    const featured = t.projectCards.items.filter(({ slug }) => FEATURED_PREVIEWS[slug]);
     return (
         <div className="os-home">
             <div className="os-profile">
@@ -294,9 +290,9 @@ function HomePage() {
                     </a>
                 </div>
                 <div className="os-teasers">
-                    {t.projectCards.items.slice(0, 2).map((project) => (
+                    {featured.map((project) => (
                         <a className="os-teaser" href={`#projects/${project.slug}`} key={project.slug}>
-                            <ProjectCover project={project} />
+                            <ProjectCover project={project} preview={FEATURED_PREVIEWS[project.slug]} />
                             <span className="os-teaser-text">
                                 <strong>{project.title}</strong>
                                 <span>{project.summary}</span>
@@ -358,70 +354,55 @@ function SkillsPage() {
 function CareerPage() {
     const { t } = useLang();
     return (
-        <>
-            <div className="os-career-heading">
-                <PageHeading label={t.experience.label} title={t.experience.workTitle} />
-                <a href="#projects" className="os-text-link">
-                    {t.projectCards.title}
-                    <Arrow />
-                </a>
-            </div>
-            <div className="os-career">
-                {t.experience.work.map((work, index) => (
-                    <article className="os-work" key={work.company}>
-                        <div className="os-work-meta">
-                            <span className="os-eyebrow">
-                                0{index + 1} / {work.period}
-                            </span>
-                            <h2>
-                                {work.logo && <img className="os-company-logo" src={work.logo} alt="" width="40" height="40" />}
-                                {work.company}
-                            </h2>
-                            {work.current && (
-                                <span className="os-status">
-                                    <span />
-                                    {t.experience.now}
+        <div className="os-career">
+            <PageHeading title={t.experience.label} />
+            <div className="os-career-columns">
+                <section aria-labelledby="work-title">
+                    <h2 id="work-title">{t.experience.workTitle}</h2>
+                    {t.experience.work.map((work) => (
+                        <details className="os-work" key={work.company}>
+                            <summary>
+                                {work.logo ? (
+                                    <img className="os-company-logo" src={work.logo} alt="" width="44" height="44" />
+                                ) : (
+                                    <span className="os-company-logo" aria-hidden="true">
+                                        {work.company.slice(0, 2)}
+                                    </span>
+                                )}
+                                <span className="os-work-meta">
+                                    <span className={work.current ? 'os-current' : undefined}>{work.period}</span>
+                                    <strong>{work.company}</strong>
+                                    <span>{work.role}</span>
                                 </span>
-                            )}
-                        </div>
-                        <div className="os-work-detail">
-                            <h3>{work.role}</h3>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                    <path d="m6 9 6 6 6-6" />
+                                </svg>
+                            </summary>
                             <ul className="os-list">
                                 {work.bullets.map((bullet) => (
                                     <li key={bullet}>{bullet}</li>
                                 ))}
                             </ul>
-                        </div>
-                    </article>
-                ))}
-            </div>
-        </>
-    );
-}
-
-function ProjectsPage() {
-    const { t } = useLang();
-    return (
-        <>
-            <PageHeading title={t.projectCards.title} />
-            <div className="os-projects-grid">
-                {t.projectCards.items.map((project) => (
-                    <a className="os-project" key={project.slug} href={`#projects/${project.slug}`}>
-                        <ProjectCover project={project} />
-                        <div className="os-project-content">
-                            <span className="os-project-meta">{project.period}</span>
-                            <div className="os-project-heading">
-                                <h2>{project.title}</h2>
+                        </details>
+                    ))}
+                </section>
+                <section id="projects" tabIndex={-1} aria-labelledby="projects-title">
+                    <h2 id="projects-title">{t.projectCards.title}</h2>
+                    <div className="os-projects-grid">
+                        {t.projectCards.items.map((project) => (
+                            <a className="os-project" key={project.slug} href={`#projects/${project.slug}`}>
+                                <ProjectCover project={project} />
+                                <div className="os-project-text">
+                                    <h3>{project.shortTitle ?? project.title}</h3>
+                                    <span>{project.summary}</span>
+                                </div>
                                 <Arrow />
-                            </div>
-                            <span className="os-role">{project.role}</span>
-                            <p>{project.desc}</p>
-                            <Tags items={project.tags} />
-                        </div>
-                    </a>
-                ))}
+                            </a>
+                        ))}
+                    </div>
+                </section>
             </div>
-        </>
+        </div>
     );
 }
 
@@ -462,6 +443,7 @@ function TalksPage() {
     return (
         <div className="os-talks-page">
             <PageHeading title={t.nav.talks} />
+            <p className="os-talks-intro">{t.talksIntro}</p>
             <div className="os-talks">
                 {t.talks.map((talk, index) => (
                     <a
@@ -574,7 +556,6 @@ const PAGES: Record<Section, () => ReactNode> = {
     about: AboutPage,
     skills: SkillsPage,
     experience: CareerPage,
-    projects: ProjectsPage,
     talks: TalksPage,
     mentoring: MentoringPage,
     contact: ContactPage
@@ -583,14 +564,15 @@ const PAGES: Record<Section, () => ReactNode> = {
 export default function FrontEdOS() {
     const { t, lang, toggleLang } = useLang();
     const { theme, toggleTheme } = useTheme();
-    const [{ section, slug }, setRoute] = useState(readRoute);
+    const [{ section, anchor, slug }, setRoute] = useState(readRoute);
     const contentRef = useRef<HTMLElement>(null);
     const navigated = useRef(false);
     const ru = lang === 'ru';
     const project = slug ? t.projectCards.items.find((item) => item.slug === slug) : undefined;
     const CurrentPage = PAGES[section];
-    const pageTitle = project?.title ?? sectionLabel(section, t);
+    const pageTitle = project?.title ?? t.nav[section];
     const pageKey = project?.slug ?? section;
+    const activeAnchor = project ? undefined : anchor;
 
     useEffect(() => {
         const onHashChange = () => {
@@ -603,10 +585,11 @@ export default function FrontEdOS() {
     }, []);
 
     useLayoutEffect(() => {
-        if (!navigated.current) return;
-        contentRef.current?.scrollTo({ top: 0, behavior: 'instant' });
-        contentRef.current?.focus({ preventScroll: true });
-    }, [pageKey]);
+        const target = activeAnchor ? document.getElementById(activeAnchor) : null;
+        if (target) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        else if (navigated.current) contentRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+        if (navigated.current) (target ?? contentRef.current)?.focus({ preventScroll: true });
+    }, [pageKey, activeAnchor]);
 
     useEffect(() => {
         document.documentElement.lang = lang;
@@ -665,7 +648,7 @@ export default function FrontEdOS() {
                     {DOCK.map((item) => (
                         <a className="os-dock-item" href={`#${item}`} key={item} aria-current={section === item ? 'page' : undefined}>
                             <Folder section={item} />
-                            <span>{sectionLabel(item, t)}</span>
+                            <span>{t.nav[item]}</span>
                         </a>
                     ))}
                     <ExternalLink className="os-dock-item" href={PARTYSIDE.url}>

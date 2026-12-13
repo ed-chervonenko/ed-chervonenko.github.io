@@ -4,6 +4,7 @@ import { PARTYSIDE } from '@/constants/projects';
 import sixSeniorsLogo from '@/assets/6seniors-logo.jpg';
 import centerInstrumentLogo from '@/assets/center-instrument-logo.svg';
 import manipulaLogo from '@/assets/manipula-logo.png';
+import partySideLogo from '@/assets/partyside-logo.svg';
 import txixLogo from '@/assets/txix-logo.png';
 
 type Lang = 'en' | 'ru';
@@ -31,6 +32,7 @@ export interface WorkItem {
 
 export interface ProjectItem {
     slug: 'partyside' | 'manipula' | 'center-instrument' | '6seniors';
+    shortTitle?: string;
     summary: string;
     contribution: string;
     icon?: ReactNode;
@@ -207,6 +209,7 @@ export interface Translations {
         contribution: string;
         items: ProjectItem[];
     };
+    talksIntro: string;
     talks: TalkItem[];
     mentoring: {
         label: string;
@@ -257,7 +260,7 @@ const translations: Record<Lang, Translations> = {
             home: 'Profile',
             about: 'About',
             skills: 'Tech Stack',
-            experience: 'Experience',
+            experience: 'Career',
             talks: 'Talks',
             mentoring: 'Mentoring',
             contact: 'Contact'
@@ -382,7 +385,7 @@ const translations: Record<Lang, Translations> = {
                     slug: 'partyside',
                     summary: 'Browser games',
                     contribution: 'I build the frontend and backend for real-time games. Players create a room and share a code so friends can join from their browsers.',
-                    icon: <img src={PARTYSIDE.icon} alt="" width="40" height="40" />,
+                    icon: <img src={partySideLogo} alt="" width="40" height="40" />,
                     title: PARTYSIDE.title,
                     role: 'Fullstack Developer',
                     period: 'Feb 2026 — Present',
@@ -415,6 +418,7 @@ const translations: Record<Lang, Translations> = {
                 },
                 {
                     slug: '6seniors',
+                    shortTitle: '6Seniors',
                     summary: 'JavaScript mentoring',
                     contribution: 'I host live coding sessions and show how to build a fullstack application step by step, from JavaScript fundamentals to React and NestJS.',
                     icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
@@ -427,6 +431,7 @@ const translations: Record<Lang, Translations> = {
                 }
             ]
         },
+        talksIntro: 'Here are recordings of a few of my talks and live mentoring sessions.',
         talks: [
             {
                 ...IT_HOZYAEVA_TALK,
@@ -482,7 +487,7 @@ const translations: Record<Lang, Translations> = {
             home: 'Профиль',
             about: 'Обо мне',
             skills: 'Стек',
-            experience: 'Опыт',
+            experience: 'Карьера',
             talks: 'Доклады',
             mentoring: 'Менторинг',
             contact: 'Контакты'
@@ -601,7 +606,7 @@ const translations: Record<Lang, Translations> = {
                     slug: 'partyside',
                     summary: 'Игры в браузере',
                     contribution: 'Разрабатываю клиент и сервер для игр в реальном времени. Игрок создаёт комнату и делится кодом с друзьями, чтобы они могли подключиться в браузере.',
-                    icon: <img src={PARTYSIDE.icon} alt="" width="40" height="40" />,
+                    icon: <img src={partySideLogo} alt="" width="40" height="40" />,
                     title: PARTYSIDE.title,
                     role: 'Fullstack Developer',
                     period: 'Фев 2026 — н.в.',
@@ -634,6 +639,7 @@ const translations: Record<Lang, Translations> = {
                 },
                 {
                     slug: '6seniors',
+                    shortTitle: '6Seniors',
                     summary: 'Менторинг по JavaScript',
                     contribution: 'Провожу прямые эфиры с разбором кода и показываю, как собрать fullstack-приложение шаг за шагом, от основ JavaScript до React и NestJS.',
                     icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
@@ -646,6 +652,7 @@ const translations: Record<Lang, Translations> = {
                 }
             ]
         },
+        talksIntro: 'Здесь собраны записи некоторых моих выступлений и менторских эфиров.',
         talks: [
             {
                 ...IT_HOZYAEVA_TALK,
