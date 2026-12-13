@@ -2,25 +2,25 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } f
 import { useLang, type ProjectItem, type Translations } from '@/Context/LangContext';
 import { useTheme } from '@/Context/ThemeContext';
 import TechnologyIcon from '@/components/TechnologyIcon/TechnologyIcon';
+import ParticleCanvas from '@/components/Background/ParticleCanvas';
+import { PARTYSIDE } from '@/constants/projects';
 import portrait from '@/assets/me.jpg';
 import partyPreview from '@/assets/partyside-preview.jpg';
 import './FrontEdOS.css';
 
 const RESUME_URL = 'https://drive.google.com/drive/folders/1KZ_eu9n9IdUYwfX7PUSVSgQC4hz5nBMp';
-const DOCK = ['home', 'projects', 'experience', 'talks', 'mentoring', 'more'] as const;
-const MORE = ['about', 'skills', 'talks', 'mentoring', 'contact'] as const;
 const FILES = {
     home: 'portfolio',
-    projects: 'projects',
-    experience: 'career',
-    talks: 'talks',
-    mentoring: 'mentoring',
-    more: 'more',
     about: 'about',
     skills: 'tech-stack',
+    experience: 'career',
+    projects: 'projects',
+    talks: 'talks',
+    mentoring: 'mentoring',
     contact: 'contact'
 };
 type Section = keyof typeof FILES;
+const DOCK = Object.keys(FILES) as Section[];
 
 function sectionLabel(section: Section, t: Translations) {
     return section === 'projects' ? t.projectCards.title : t.nav[section];
@@ -55,17 +55,10 @@ function Folder({ section }: { section: Section }) {
                 <path d="M3 9h18M10 9v11" />
             </>
         ),
-        more: (
-            <g fill="currentColor" stroke="none">
-                <circle cx="5" cy="12" r="1.8" />
-                <circle cx="12" cy="12" r="1.8" />
-                <circle cx="19" cy="12" r="1.8" />
-            </g>
-        ),
         about: (
             <>
-                <circle cx="12" cy="7" r="4" />
-                <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5m0-9h.01" />
             </>
         ),
         skills: (
@@ -242,45 +235,56 @@ function HomePage() {
     return (
         <div className="os-home">
             <div className="os-profile">
-                <div className="os-intro">
-                    <p className="os-profile-role">{t.hero.role}</p>
-                    <h1 id="os-page-title">
-                        {t.hero.firstName} <span>{t.hero.lastName}</span>
-                    </h1>
-                    <div className="os-profile-stats">
-                        {t.about.stats.map(
-                            (stat) =>
-                                stat.profileLabel && (
-                                    <span key={stat.label}>
-                                        <strong>{stat.number}</strong> {stat.profileLabel}
-                                    </span>
-                                )
-                        )}
-                    </div>
-                    <div className="os-actions">
-                        <a className="os-button os-button--primary" href="#contact">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-                                <path d="m3 10 18-7-7 18-4-7-7-4zm7 4L21 3" />
+                <div className="os-identity">
+                    <a className="os-portrait" href="#about" aria-label={t.nav.about}>
+                        <img src={portrait} width="320" height="320" alt={t.hero.name} />
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <path d="m7 8-5 4 5 4m10-8 5 4-5 4M14.5 4l-5 16" />
                             </svg>
-                            {t.hero.cta}
-                        </a>
-                        <ExternalLink className="os-button" href={RESUME_URL}>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8M8 16h8" />
-                            </svg>
-                            {t.hero.resume}
-                        </ExternalLink>
+                        </span>
+                    </a>
+                    <div className="os-intro">
+                        <p className="os-profile-role">{t.hero.role}</p>
+                        <h1 id="os-page-title">
+                            {t.hero.firstName} <span>{t.hero.lastName}</span>
+                        </h1>
                     </div>
                 </div>
-                <a className="os-portrait" href="#about" aria-label={t.nav.about}>
-                    <img src={portrait} width="320" height="320" alt={t.hero.name} />
-                    <span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="m7 8-5 4 5 4m10-8 5 4-5 4M14.5 4l-5 16" />
-                        </svg>
-                    </span>
-                </a>
+                <div className="os-profile-stats">
+                    {t.about.stats.map(
+                        (stat) =>
+                            stat.profileLabel && (
+                                <span key={stat.label}>
+                                    <strong>{stat.number}</strong> {stat.profileLabel}
+                                </span>
+                            )
+                    )}
+                </div>
+                <Tags items={['React', 'TypeScript', 'Next.js', 'NestJS']} />
+                <div className="os-actions">
+                    <a className="os-button" href="#experience">
+                        <Folder section="experience" />
+                        {t.nav.experience}
+                        <Arrow />
+                    </a>
+                    <a className="os-button" href="#talks">
+                        <Folder section="talks" />
+                        {t.nav.talks}
+                        <Arrow />
+                    </a>
+                </div>
             </div>
+            <aside className="os-quick-access" aria-labelledby="quick-title">
+                <h2 id="quick-title">{t.contact.quick}</h2>
+                <ContactLinks quick />
+                <a className="os-button os-button--primary" href="#contact">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+                        <path d="m3 10 18-7-7 18-4-7-7-4zm7 4L21 3" />
+                    </svg>
+                    {t.hero.cta}
+                </a>
+            </aside>
             <section className="os-featured" aria-labelledby="featured-title">
                 <div className="os-subheading">
                     <h2 id="featured-title">{t.projectCards.featured}</h2>
@@ -453,28 +457,6 @@ function ProjectPage({ project }: { project: ProjectItem }) {
     );
 }
 
-function MorePage() {
-    const { t } = useLang();
-    return (
-        <>
-            <PageHeading title={t.nav.more} />
-            <div className="os-more">
-                {MORE.map((section) => (
-                    <a className={`os-section-link os-nav--${section}`} key={section} href={`#${section}`}>
-                        <Folder section={section} />
-                        {sectionLabel(section, t)}
-                        <Arrow />
-                    </a>
-                ))}
-            </div>
-            <section className="os-quick-access">
-                <h2>{t.contact.quick}</h2>
-                <ContactLinks quick />
-            </section>
-        </>
-    );
-}
-
 function TalksPage() {
     const { t, lang } = useLang();
     return (
@@ -567,7 +549,7 @@ function ContactLinks({ quick = false }: { quick?: boolean }) {
                     <ContactIcon href={contact.href} />
                     <div>
                         <span>{contact.label}</span>
-                        <strong>{contact.value}</strong>
+                        <strong>{quick ? contact.value.replace(/^github\.com\//, '') : contact.value}</strong>
                     </div>
                     <Arrow diagonal />
                 </ExternalLink>
@@ -595,8 +577,7 @@ const PAGES: Record<Section, () => ReactNode> = {
     projects: ProjectsPage,
     talks: TalksPage,
     mentoring: MentoringPage,
-    contact: ContactPage,
-    more: MorePage
+    contact: ContactPage
 };
 
 export default function FrontEdOS() {
@@ -623,7 +604,7 @@ export default function FrontEdOS() {
 
     useLayoutEffect(() => {
         if (!navigated.current) return;
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        contentRef.current?.scrollTo({ top: 0, behavior: 'instant' });
         contentRef.current?.focus({ preventScroll: true });
     }, [pageKey]);
 
@@ -633,12 +614,12 @@ export default function FrontEdOS() {
     }, [lang, section, pageTitle, t.hero.name]);
 
     useEffect(() => {
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#081124' : '#e3efff');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#070a12' : '#f0f4ff');
     }, [theme]);
 
     return (
         <div className="os-shell">
-            <div className="os-backdrop" aria-hidden="true" />
+            <ParticleCanvas />
             <a
                 className="os-skip-link"
                 href="#os-document"
@@ -682,19 +663,17 @@ export default function FrontEdOS() {
                 </header>
                 <nav className="os-dock" aria-label={ru ? 'Папки портфолио' : 'Portfolio folders'}>
                     {DOCK.map((item) => (
-                        <a
-                            className={`os-dock-item os-nav--${item}`}
-                            href={`#${item}`}
-                            key={item}
-                            aria-current={section === item ? 'page' : undefined}
-                            data-child={item === 'more' && MORE.some((child) => child === section) ? section : undefined}
-                        >
+                        <a className="os-dock-item" href={`#${item}`} key={item} aria-current={section === item ? 'page' : undefined}>
                             <Folder section={item} />
                             <span>{sectionLabel(item, t)}</span>
                         </a>
                     ))}
+                    <ExternalLink className="os-dock-item" href={PARTYSIDE.url}>
+                        <img className="os-game-icon" src={PARTYSIDE.icon} alt="" width="44" height="44" />
+                        <span>{PARTYSIDE.title}</span>
+                    </ExternalLink>
                 </nav>
-                <main ref={contentRef} className="os-document-content" id="os-document" tabIndex={-1} aria-labelledby="os-page-title">
+                <main ref={contentRef} className="os-document-content" id="os-document" tabIndex={0} aria-labelledby="os-page-title">
                     <div className="os-page" key={pageKey}>
                         {project ? <ProjectPage project={project} /> : <CurrentPage />}
                     </div>

@@ -2,7 +2,7 @@
 
 :root {
     color-scheme: dark;
-    --os-desktop: #081124;
+    --os-desktop: #070a12;
     --os-surface: #10192b;
     --os-surface-raised: #142137;
     --os-chrome: #121f34;
@@ -15,9 +15,6 @@
     --os-accent-ink: #081428;
     --os-soft-accent: #233d64;
     --os-green: #7de0b0;
-    --os-grid: #38577f;
-    --os-glow-blue: #2660a6;
-    --os-glow-purple: #4a4b9e;
     --os-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --os-mono: 'JetBrains Mono', monospace;
     --t2: var(--os-muted);
@@ -25,7 +22,7 @@
 
 [data-theme='light'] {
     color-scheme: light;
-    --os-desktop: #e3efff;
+    --os-desktop: #f0f4ff;
     --os-surface: #ffffff;
     --os-surface-raised: #f8faff;
     --os-chrome: #f5f9ff;
@@ -38,16 +35,16 @@
     --os-accent-ink: #ffffff;
     --os-soft-accent: #e2edff;
     --os-green: #177849;
-    --os-grid: #99b9eb;
-    --os-glow-blue: #95bbff;
-    --os-glow-purple: #aaa6fa;
 }
 
 * {
     box-sizing: border-box;
 }
-html {
-    scrollbar-gutter: stable;
+html,
+body,
+#root {
+    height: 100%;
+    overflow: hidden;
 }
 body {
     margin: 0;
@@ -81,9 +78,6 @@ a:focus-visible {
 ::selection {
     background: var(--os-accent);
     color: var(--os-accent-ink);
-}
-#root {
-    min-height: 100dvh;
 }
 @media (prefers-reduced-motion: reduce) {
     *,

@@ -158,7 +158,6 @@ const ICONS = {
 export interface Translations {
     nav: {
         home: string;
-        more: string;
         about: string;
         skills: string;
         experience: string;
@@ -256,7 +255,6 @@ const translations: Record<Lang, Translations> = {
     en: {
         nav: {
             home: 'Profile',
-            more: 'More',
             about: 'About',
             skills: 'Tech Stack',
             experience: 'Experience',
@@ -482,7 +480,6 @@ const translations: Record<Lang, Translations> = {
     ru: {
         nav: {
             home: 'Профиль',
-            more: 'Ещё',
             about: 'Обо мне',
             skills: 'Стек',
             experience: 'Опыт',
