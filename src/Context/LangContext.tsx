@@ -35,6 +35,7 @@ export interface ProjectItem {
     shortTitle?: string;
     summary: string;
     contribution: string;
+    outcome?: string;
     icon?: ReactNode;
     title: string;
     role: string;
@@ -174,8 +175,6 @@ export interface Translations {
         name: string;
         firstName: string;
         lastName: string;
-        subtitle: string;
-        cardRole: string;
         mentorRole: string;
         desc: string;
         cta: string;
@@ -241,6 +240,10 @@ interface LangContextValue {
 }
 
 const LangContext = createContext<LangContextValue | undefined>(undefined);
+const PRIMARY_ROLE = {
+    en: 'Forward Deployed Engineer & Team Lead',
+    ru: 'Forward Deployed Engineer и тимлид'
+};
 const IT_HOZYAEVA_TALK = { href: 'https://youtu.be/XQ9E-r7i0oE', videoId: 'XQ9E-r7i0oE' };
 const JS_MENTORING_STREAM = { href: 'https://www.youtube.com/live/W2y0QlShyd0', videoId: 'W2y0QlShyd0' };
 const SIX_SENIORS_CHANNEL = 'https://www.youtube.com/@6seniors';
@@ -267,15 +270,13 @@ const translations: Record<Lang, Translations> = {
         },
         hero: {
             badge: 'Available for work',
-            role: 'Fullstack Developer & Team Lead',
+            role: PRIMARY_ROLE.en,
             resume: 'Resume',
             name: 'Eduard Chervonenko',
             firstName: 'Eduard',
             lastName: 'Chervonenko',
-            subtitle: '<Fullstack Developer | TeamLead | Mentor />',
-            cardRole: 'Fullstack Developer · TeamLead · Mentor',
             mentorRole: 'Mentor',
-            desc: '4+ years building web applications with React, TypeScript, Next.js and NestJS. Passionate about clean code, great UX, and continuous learning.',
+            desc: 'At Center-Instrument, I work directly with the client, lead the team and write code for the online store.',
             cta: 'Contact me',
             viewExperience: 'Experience',
             scroll: 'scroll'
@@ -285,25 +286,25 @@ const translations: Record<Lang, Translations> = {
             title: 'Who I am',
             p1: (
                 <>
-                    I'm a <strong>Fullstack Developer</strong> with 4+ years of experience building modern web applications. My stack centers around React, TypeScript, Next.js on the frontend and
-                    NestJS on the backend.
+                    As a <strong>Forward Deployed Engineer</strong>, I work directly with the people who use the software. We identify the tasks that take up their time, then I design and build tools
+                    to make those tasks easier.
                 </>
             ),
             p2: (
                 <>
-                    I got into development at 16 and never stopped. Since then I've worked across the stack — from building pixel-perfect UIs to architecting backend services and setting up CI/CD
-                    pipelines.
+                    At <a href="#projects/center-instrument">Center-Instrument</a>, I lead the engineering and catalog teams. I built a tool that lets editors check supplier spreadsheets for errors
+                    and update prices and stock in bulk.
                 </>
             ),
             p3: (
                 <>
-                    I graduated with <strong>honors</strong> in Computer Science and Information Technology in 2024. Beyond coding, I enjoy mentoring junior developers and establishing good
-                    engineering practices in teams.
+                    I started coding at 16 and have spent over four years building web applications with TypeScript, React, Next.js and Node.js. In 2024, I graduated from Belgorod State University
+                    with <strong>honors</strong>.
                 </>
             ),
             speakingAndMentoring: (
                 <>
-                    I've given technical talks and mentored developers online. I also run a{' '}
+                    I mentor developers, give technical talks and share what I learn on my{' '}
                     <a href="https://t.me/s/edcore_blog" target="_blank" rel="noopener noreferrer">
                         Telegram channel
                     </a>
@@ -335,17 +336,17 @@ const translations: Record<Lang, Translations> = {
             now: 'now',
             work: [
                 {
-                    role: 'Fullstack Developer / Team Lead',
+                    role: PRIMARY_ROLE.en,
                     company: 'Center-Instrument · Part-time',
                     logo: centerInstrumentLogo,
                     period: 'Feb 2026 — Present',
                     current: true,
                     bullets: [
-                        'Lead the engineering and catalog content teams, assign work and review code.',
-                        'Designed the architecture of an online industrial tool store for individual and business customers. Develop the frontend with Next.js and TypeScript and the backend with Node.js, Prisma and PostgreSQL.',
-                        'Improved page load performance and reduced LCP. Improved the marketplace’s search rankings through technical SEO.',
-                        'Built the catalog, cart and checkout for consumers and businesses. Worked on Alfa-Bank, Yandex Delivery and DaData integrations.',
-                        'Built an admin panel and automated XLSX product imports with validation and SKU-based updates.'
+                        'Work directly with the client to set priorities. Lead the engineering and catalog teams, assign tasks and review code.',
+                        'Designed the store architecture and built the catalog, cart and checkout for consumers and businesses using Next.js, TypeScript, Node.js, Prisma and PostgreSQL.',
+                        'Built an admin panel where editors can validate XLSX files and update prices and stock by SKU without overwriting other product details.',
+                        'Worked on integrations with Alfa-Bank, Yandex Delivery and DaData.',
+                        'Reduced Largest Contentful Paint (LCP) and improved search rankings through technical SEO.'
                     ]
                 },
                 {
@@ -407,11 +408,12 @@ const translations: Record<Lang, Translations> = {
                 {
                     slug: 'center-instrument',
                     summary: 'Online tool store',
-                    contribution:
-                        'I designed the storefront architecture and lead the engineering team. I built the catalog, cart and checkout and automated XLSX imports with validation and SKU-based updates.',
+                    contribution: 'I set priorities with the client and lead the engineering and catalog teams. I designed the store architecture and built the catalog, cart and checkout.',
+                    outcome:
+                        'I built an XLSX import tool for the catalog team. Editors can check supplier price lists for errors before saving and update prices and stock by SKU without overwriting product descriptions.',
                     icon: <img src={centerInstrumentLogo} alt="" width="40" height="40" />,
                     title: 'Center-Instrument',
-                    role: 'Fullstack Developer / Team Lead',
+                    role: PRIMARY_ROLE.en,
                     period: 'Feb 2026 — Present',
                     desc: 'Online industrial tool store for individual and business customers.',
                     tags: ['Next.js', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL']
@@ -494,15 +496,13 @@ const translations: Record<Lang, Translations> = {
         },
         hero: {
             badge: 'Открыт к работе',
-            role: 'Fullstack-разработчик и тимлид',
+            role: PRIMARY_ROLE.ru,
             resume: 'Резюме',
             name: 'Эдуард Червоненко',
             firstName: 'Эдуард',
             lastName: 'Червоненко',
-            subtitle: '<Fullstack Developer | TeamLead | Ментор />',
-            cardRole: 'Fullstack Developer · TeamLead · Ментор',
             mentorRole: 'Ментор',
-            desc: '4+ лет разработки веб-приложений на React, TypeScript, Next.js и NestJS.',
+            desc: 'В «Центр-Инструменте» работаю напрямую с заказчиком, руковожу командой и сам пишу код для интернет-магазина.',
             cta: 'Связаться',
             viewExperience: 'Опыт работы',
             scroll: 'листай'
@@ -512,19 +512,25 @@ const translations: Record<Lang, Translations> = {
             title: 'Кто я',
             p1: (
                 <>
-                    Я — <strong>Fullstack Developer</strong> с опытом 4+ лет в создании современных веб-приложений. Мой стек: React, TypeScript, Next.js на фронтенде и NestJS на бэкенде.
+                    Я <strong>Forward Deployed Engineer</strong>. Вместе с сотрудниками заказчика разбираю, какие задачи отнимают у них больше всего времени. Затем проектирую и внедряю инструменты,
+                    которые упрощают эту работу.
                 </>
             ),
-            p2: <>Начал программировать в 16 лет и не останавливался. С тех пор работал на всех уровнях — от pixel-perfect UI до архитектуры бэкенда и настройки CI/CD.</>,
+            p2: (
+                <>
+                    В <a href="#projects/center-instrument">«Центр-Инструменте»</a> руковожу разработчиками и контент-командой. Для редакторов каталога автоматизировал проверку прайсов поставщиков и
+                    массовое обновление цен и остатков.
+                </>
+            ),
             p3: (
                 <>
-                    Окончил с <strong>отличием</strong> направление «Информатика и вычислительная техника» в 2024 году. Помимо кода, мне нравится менторить джунов и выстраивать инженерные практики в
-                    командах.
+                    Начал программировать в 16 лет. Больше четырёх лет создаю веб-приложения на TypeScript, React, Next.js и Node.js. В 2024 году <strong>с отличием</strong> окончил Белгородский
+                    государственный университет.
                 </>
             ),
             speakingAndMentoring: (
                 <>
-                    Выступал с техническими докладами и менторил разработчиков онлайн. Также веду свой{' '}
+                    Помогаю начинающим разработчикам, выступаю с техническими докладами и веду{' '}
                     <a href="https://t.me/s/edcore_blog" target="_blank" rel="noopener noreferrer">
                         Telegram-канал
                     </a>
@@ -556,17 +562,17 @@ const translations: Record<Lang, Translations> = {
             now: 'сейчас',
             work: [
                 {
-                    role: 'Fullstack-разработчик / Team Lead',
+                    role: PRIMARY_ROLE.ru,
                     company: 'Центр-Инструмент · Частичная занятость',
                     logo: centerInstrumentLogo,
                     period: 'Фев 2026 — настоящее время',
                     current: true,
                     bullets: [
-                        'Руковожу разработкой и контент-командой, распределяю задачи и провожу code review.',
-                        'Спроектировал архитектуру интернет-магазина промышленного инструмента для частных и корпоративных клиентов. Развиваю фронтенд на Next.js и TypeScript и бэкенд на Node.js, Prisma и PostgreSQL.',
-                        'Ускорил загрузку страниц и снизил LCP. Улучшил позиции маркетплейса в поисковой выдаче за счёт технического SEO.',
-                        'Разработал каталог, корзину и оформление заказов для физлиц и компаний. Работал над интеграциями с Альфа-Банком, Яндекс Доставкой и DaData.',
-                        'Создал админ-панель и автоматизировал импорт товаров из XLSX с валидацией и обновлением по SKU.'
+                        'Вместе с заказчиком определяю приоритеты. Руковожу разработчиками и контент-командой, распределяю задачи и провожу ревью кода.',
+                        'Спроектировал магазин для частных клиентов и компаний. Разработал каталог, корзину и оформление заказов на Next.js, TypeScript и Node.js с Prisma и PostgreSQL.',
+                        'Сделал админ-панель, где редакторы проверяют XLSX-файлы и обновляют цены и остатки по артикулам, сохраняя остальные данные товаров.',
+                        'Работал над интеграциями с Альфа-Банком, Яндекс Доставкой и DaData.',
+                        'Ускорил загрузку основного контента страниц (LCP) и улучшил позиции магазина в поиске за счёт технического SEO.'
                     ]
                 },
                 {
@@ -629,10 +635,12 @@ const translations: Record<Lang, Translations> = {
                     slug: 'center-instrument',
                     summary: 'Интернет-магазин',
                     contribution:
-                        'Спроектировал архитектуру магазина и руковожу командой разработки. Реализовал каталог, корзину и оформление заказа. Автоматизировал импорт из XLSX с проверкой данных и обновлением по SKU.',
+                        'Вместе с заказчиком определяю приоритеты, руковожу разработчиками и контент-командой. Спроектировал архитектуру магазина, разработал каталог, корзину и оформление заказов.',
+                    outcome:
+                        'Для редакторов каталога добавил импорт прайсов поставщиков из XLSX. Теперь редакторы видят ошибки до сохранения и могут обновить цены и остатки по артикулам, не затрагивая описания товаров.',
                     icon: <img src={centerInstrumentLogo} alt="" width="40" height="40" />,
                     title: 'Центр-Инструмент',
-                    role: 'Fullstack-разработчик и тимлид',
+                    role: PRIMARY_ROLE.ru,
                     period: 'Фев 2026 — н.в.',
                     desc: 'Интернет-магазин промышленного инструмента для частных клиентов и компаний.',
                     tags: ['Next.js', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL']

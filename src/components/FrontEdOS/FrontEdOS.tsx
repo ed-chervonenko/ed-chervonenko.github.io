@@ -247,6 +247,7 @@ function HomePage() {
                         </h1>
                     </div>
                 </div>
+                <p className="os-profile-desc">{t.hero.desc}</p>
                 <div className="os-profile-stats">
                     {t.about.stats.map(
                         (stat) =>
@@ -320,7 +321,7 @@ function AboutPage() {
                 </div>
                 <figure className="os-photo">
                     <img src={portrait} alt={t.hero.name} width="420" height="420" />
-                    <figcaption>{t.hero.cardRole}</figcaption>
+                    <figcaption>{t.hero.role}</figcaption>
                 </figure>
             </div>
             <Stats t={t} />
@@ -420,11 +421,12 @@ function ProjectPage({ project }: { project: ProjectItem }) {
                 <div>
                     <PageHeading title={project.title} />
                     <span className="os-role">
-                        {project.role} · {project.period}
+                        {project.role} <span>· {project.period}</span>
                     </span>
                     <p>{project.desc}</p>
                     <h2>{t.projectCards.contribution}</h2>
                     <p>{project.contribution}</p>
+                    {project.outcome && <p>{project.outcome}</p>}
                     <Tags items={project.tags} />
                     {project.link && (
                         <ExternalLink className="os-button os-button--primary" href={project.link}>
@@ -594,8 +596,9 @@ export default function FrontEdOS() {
 
     useEffect(() => {
         document.documentElement.lang = lang;
-        document.title = `${t.hero.name} — ${section === 'home' ? 'Fullstack Developer' : pageTitle}`;
-    }, [lang, section, pageTitle, t.hero.name]);
+        document.title = `${t.hero.name} — ${section === 'home' ? t.hero.role : pageTitle}`;
+        document.querySelector('meta[name="description"]')?.setAttribute('content', `${t.hero.name} — ${t.hero.role}. ${t.hero.desc}`);
+    }, [lang, section, pageTitle, t.hero]);
 
     useEffect(() => {
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#070a12' : '#f0f4ff');

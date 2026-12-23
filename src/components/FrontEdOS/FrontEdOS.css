@@ -276,6 +276,13 @@
     font-weight: 500;
     line-height: 1.4;
     letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.os-profile-desc {
+    max-width: 62ch;
+    font-size: clamp(14px, 1.45cqw, 18px);
+    line-height: 1.55;
+    text-wrap: pretty;
 }
 .os-profile h1 {
     margin-top: 9px;
@@ -885,6 +892,10 @@ span.os-company-logo {
     margin-top: 5px;
     color: var(--os-accent);
     font-size: 0.78em;
+}
+.os-role > span {
+    display: inline-block;
+    color: var(--os-muted);
 }
 .os-project p {
     margin: 12px 0;

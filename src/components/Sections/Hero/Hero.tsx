@@ -53,7 +53,7 @@ const ProfileCardContent = ({ t }: { t: Translations }) => (
             </div>
             <div className="profile-head-info">
                 <div className="profile-name">{t.hero.name}</div>
-                <div className="profile-role">{t.hero.cardRole}</div>
+                <div className="profile-role">{t.hero.role}</div>
             </div>
         </div>
 
@@ -123,9 +123,7 @@ function Hero() {
 
                     <motion.p className="hero-subtitle" variants={fadeIn} custom={2}>
                         <span className="tag-bracket">{'< '}</span>
-                        <span className="tag-name">Fullstack Developer</span>
-                        <span className="tag-sep"> | </span>
-                        <span className="tag-name">TeamLead</span>
+                        <span className="tag-name">{t.hero.role}</span>
                         <span className="tag-sep"> | </span>
                         <span className="tag-name">{t.hero.mentorRole}</span>
                         <span className="tag-bracket">{' />'}</span>

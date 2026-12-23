@@ -20,10 +20,9 @@ Local builds default to `/`. To build for a project path instead, run
 
 ## 🧑‍💻 About Me
 
-
-Fullstack developer with over 3 years of experience building web applications using React, TypeScript, Next.js,
-and NestJS. Some experience in team leadership, CI/CD setup, and DevOps processes. Passionate about
-continuous learning and adopting best practices.
+I'm a **Forward Deployed Engineer & Team Lead** at [Center-Instrument](https://ed-chervonenko.github.io/#projects/center-instrument).
+I work directly with the client and lead the engineering and catalog teams. I designed the online store,
+built the checkout flow and automated price and stock updates from supplier spreadsheets.
 
 ## 🛠 Tech Stack
 
