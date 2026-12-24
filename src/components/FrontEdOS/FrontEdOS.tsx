@@ -347,9 +347,9 @@ function SkillsPage() {
                             <span className="os-skill-icon" aria-hidden="true">
                                 {group.icon}
                             </span>
+                            <h2>{group.title}</h2>
                             <span className="os-eyebrow">0{index + 1}</span>
                         </div>
-                        <h2>{group.title}</h2>
                         <Tags items={group.tags} coreLabel={t.skills.core} />
                     </article>
                 ))}

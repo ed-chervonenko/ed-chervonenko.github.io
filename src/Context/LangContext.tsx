@@ -335,7 +335,7 @@ const translations: Record<Lang, Translations> = {
             title: 'Skills & Technologies',
             core: 'Core stack',
             aiTitle: 'AI tools',
-            aiUsage: 'I use Codex and Claude Code to review changes, write tests and automate routine tasks. I connect them to external tools through MCP.',
+            aiUsage: 'I code with Codex, OpenCode and local LLMs like Qwen. I connect tools via MCP.',
             groups: skillGroups('en')
         },
         experience: {
@@ -559,7 +559,7 @@ const translations: Record<Lang, Translations> = {
             title: 'Навыки и технологии',
             core: 'Основной стек',
             aiTitle: 'ИИ-инструменты',
-            aiUsage: 'Использую Codex и Claude Code для ревью кода, написания тестов и автоматизации рутины. Через MCP подключаю внешние инструменты.',
+            aiUsage: 'Пишу код с Codex, OpenCode и локальными LLM, включая Qwen. Подключаю инструменты через MCP.',
             groups: skillGroups('ru')
         },
         experience: {
