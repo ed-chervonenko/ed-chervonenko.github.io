@@ -296,8 +296,8 @@ const translations: Record<Lang, Translations> = {
             ),
             p3: (
                 <>
-                    I started coding at 16 and have spent over four years building web applications with TypeScript, React, Next.js and Node.js. In 2024, I graduated from Belgorod State University
-                    with <strong>honors</strong>.
+                    I started coding at 14 and have spent over four years building web applications with TypeScript, React, Next.js and Node.js. In 2024, I earned a bachelor’s degree in Fundamental
+                    Computer Science and Information Technology <strong>with honors</strong>.
                 </>
             ),
             speakingAndMentoring: (
@@ -523,8 +523,8 @@ const translations: Record<Lang, Translations> = {
             ),
             p3: (
                 <>
-                    Начал программировать в 16 лет. Больше четырёх лет создаю веб-приложения на TypeScript, React, Next.js и Node.js. В 2024 году <strong>с отличием</strong> окончил Белгородский
-                    государственный университет.
+                    Начал программировать в 14 лет. Больше четырёх лет создаю веб-приложения на TypeScript, React, Next.js и Node.js. В 2024 году <strong>с отличием</strong> окончил бакалавриат по
+                    направлению «Фундаментальная информатика и информационные технологии».
                 </>
             ),
             speakingAndMentoring: (

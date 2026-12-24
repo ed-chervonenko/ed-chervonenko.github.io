@@ -7,9 +7,14 @@ import ParticleCanvas from '@/components/Background/ParticleCanvas';
 import { PARTYSIDE } from '@/constants/projects';
 import portrait from '@/assets/me.jpg';
 import partyPreview from '@/assets/partyside-preview.jpg';
+import centerInstrumentPreview from '@/assets/center-instrument-preview.jpg';
 import './FrontEdOS.css';
 
 const RESUME_URL = 'https://drive.google.com/drive/folders/1KZ_eu9n9IdUYwfX7PUSVSgQC4hz5nBMp';
+const FEATURED_PREVIEWS: Partial<Record<ProjectItem['slug'], string>> = {
+    partyside: partyPreview,
+    'center-instrument': centerInstrumentPreview
+};
 const FILES = {
     home: 'portfolio',
     about: 'about',
@@ -223,7 +228,7 @@ function ProjectCover({ project, preview }: { project: ProjectItem; preview?: st
 
 function HomePage() {
     const { t } = useLang();
-    const featured = t.projectCards.items.filter(({ slug }) => slug === 'partyside' || slug === 'manipula');
+    const featured = t.projectCards.items.filter(({ slug }) => FEATURED_PREVIEWS[slug]);
     return (
         <div className="os-home">
             <div className="os-profile">
@@ -290,7 +295,7 @@ function HomePage() {
                 <div className="os-teasers">
                     {featured.map((project) => (
                         <a className="os-teaser" href={`#projects/${project.slug}`} key={project.slug}>
-                            <ProjectCover project={project} preview={project.slug === 'partyside' ? partyPreview : undefined} />
+                            <ProjectCover project={project} preview={FEATURED_PREVIEWS[project.slug]} />
                             <span className="os-teaser-text">
                                 <strong>{project.title}</strong>
                                 <span>{project.summary}</span>
