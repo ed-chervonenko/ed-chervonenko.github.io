@@ -320,9 +320,11 @@
     opacity: 0.5;
     font-weight: 700;
 }
-.hero-subtitle .tag-name {
-    color: var(--a);
-    font-weight: 600;
+.hero-subtitle code {
+    font: inherit;
+}
+.hero-subtitle abbr {
+    text-decoration: none;
 }
 .hero-subtitle .tag-sep {
     color: var(--purple);

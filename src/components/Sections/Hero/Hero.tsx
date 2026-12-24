@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLang, type Translations } from '@/Context/LangContext';
 import { useModal } from '@/Context/ModalContext';
 import { fadeIn } from '@/constants/animations';
+import RoleTag from '@/components/RoleTag';
 import myPhoto from '@/assets/me.png';
 
 const ICONS = {
@@ -116,18 +117,14 @@ function Hero() {
                         {t.hero.badge}
                     </motion.div>
 
-                    <motion.h1 className="hero-title" variants={fadeIn} custom={1}>
+                    <motion.p className="hero-subtitle" variants={fadeIn} custom={1}>
+                        <RoleTag />
+                    </motion.p>
+
+                    <motion.h1 className="hero-title" variants={fadeIn} custom={2}>
                         {t.hero.firstName}
                         <em> {t.hero.lastName}</em>
                     </motion.h1>
-
-                    <motion.p className="hero-subtitle" variants={fadeIn} custom={2}>
-                        <span className="tag-bracket">{'< '}</span>
-                        <span className="tag-name">{t.hero.role}</span>
-                        <span className="tag-sep"> | </span>
-                        <span className="tag-name">{t.hero.mentorRole}</span>
-                        <span className="tag-bracket">{' />'}</span>
-                    </motion.p>
 
                     <motion.p className="hero-desc" variants={fadeIn} custom={3}>
                         {t.hero.desc}

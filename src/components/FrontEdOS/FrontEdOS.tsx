@@ -2,18 +2,14 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } f
 import { useLang, type ProjectItem, type Translations } from '@/Context/LangContext';
 import { useTheme } from '@/Context/ThemeContext';
 import TechnologyIcon from '@/components/TechnologyIcon/TechnologyIcon';
+import RoleTag from '@/components/RoleTag';
 import ParticleCanvas from '@/components/Background/ParticleCanvas';
 import { PARTYSIDE } from '@/constants/projects';
 import portrait from '@/assets/me.jpg';
 import partyPreview from '@/assets/partyside-preview.jpg';
-import centerInstrumentPreview from '@/assets/center-instrument-preview.jpg';
 import './FrontEdOS.css';
 
 const RESUME_URL = 'https://drive.google.com/drive/folders/1KZ_eu9n9IdUYwfX7PUSVSgQC4hz5nBMp';
-const FEATURED_PREVIEWS: Partial<Record<ProjectItem['slug'], string>> = {
-    partyside: partyPreview,
-    'center-instrument': centerInstrumentPreview
-};
 const FILES = {
     home: 'portfolio',
     about: 'about',
@@ -227,7 +223,7 @@ function ProjectCover({ project, preview }: { project: ProjectItem; preview?: st
 
 function HomePage() {
     const { t } = useLang();
-    const featured = t.projectCards.items.filter(({ slug }) => FEATURED_PREVIEWS[slug]);
+    const featured = t.projectCards.items.filter(({ slug }) => slug === 'partyside' || slug === 'manipula');
     return (
         <div className="os-home">
             <div className="os-profile">
@@ -241,13 +237,14 @@ function HomePage() {
                         </span>
                     </a>
                     <div className="os-intro">
-                        <p className="os-profile-role">{t.hero.role}</p>
+                        <p className="os-profile-role">
+                            <RoleTag />
+                        </p>
                         <h1 id="os-page-title">
                             {t.hero.firstName} <span>{t.hero.lastName}</span>
                         </h1>
                     </div>
                 </div>
-                <p className="os-profile-desc">{t.hero.desc}</p>
                 <div className="os-profile-stats">
                     {t.about.stats.map(
                         (stat) =>
@@ -293,7 +290,7 @@ function HomePage() {
                 <div className="os-teasers">
                     {featured.map((project) => (
                         <a className="os-teaser" href={`#projects/${project.slug}`} key={project.slug}>
-                            <ProjectCover project={project} preview={FEATURED_PREVIEWS[project.slug]} />
+                            <ProjectCover project={project} preview={project.slug === 'partyside' ? partyPreview : undefined} />
                             <span className="os-teaser-text">
                                 <strong>{project.title}</strong>
                                 <span>{project.summary}</span>
@@ -354,7 +351,7 @@ function SkillsPage() {
 
 function CareerPage() {
     const { t } = useLang();
-    const projects = t.projectCards.items.filter(({ slug }) => slug !== 'center-instrument');
+    const projects = t.projectCards.items.filter(({ slug }) => !t.experience.work.some((work) => work.projectSlug === slug));
     return (
         <div className="os-career">
             <PageHeading title={t.experience.label} />
@@ -385,6 +382,12 @@ function CareerPage() {
                                     <li key={bullet}>{bullet}</li>
                                 ))}
                             </ul>
+                            {work.projectSlug && (
+                                <a className="os-text-link" href={`#projects/${work.projectSlug}`}>
+                                    {t.experience.viewProject}
+                                    <Arrow />
+                                </a>
+                            )}
                         </details>
                     ))}
                 </section>

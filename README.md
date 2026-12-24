@@ -20,9 +20,10 @@ Local builds default to `/`. To build for a project path instead, run
 
 ## 🧑‍💻 About Me
 
-I'm a **Forward Deployed Engineer & Team Lead** at [Center-Instrument](https://ed-chervonenko.github.io/#projects/center-instrument).
-I work directly with the client and lead the engineering and catalog teams. I designed the online store,
-built the checkout flow and automated price and stock updates from supplier spreadsheets.
+**Forward Deployed Engineer · FullStack Developer · TeamLead**
+
+I work directly with clients, build web applications and lead engineering teams.
+I also mentor people learning web development and give technical talks.
 
 ## 🛠 Tech Stack
 

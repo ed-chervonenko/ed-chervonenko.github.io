@@ -24,6 +24,7 @@ interface SkillGroup {
 export interface WorkItem {
     role: string;
     company: string;
+    projectSlug?: ProjectItem['slug'];
     logo?: string;
     period: string;
     current: boolean;
@@ -175,7 +176,6 @@ export interface Translations {
         name: string;
         firstName: string;
         lastName: string;
-        mentorRole: string;
         desc: string;
         cta: string;
         viewExperience: string;
@@ -198,6 +198,7 @@ export interface Translations {
     experience: {
         label: string;
         workTitle: string;
+        viewProject: string;
         now: string;
         work: WorkItem[];
     };
@@ -240,10 +241,8 @@ interface LangContextValue {
 }
 
 const LangContext = createContext<LangContextValue | undefined>(undefined);
-const PRIMARY_ROLE = {
-    en: 'Forward Deployed Engineer & Team Lead',
-    ru: 'Forward Deployed Engineer и тимлид'
-};
+const PROFILE_ROLES = 'Forward Deployed Engineer · FullStack Developer · TeamLead';
+const CENTER_INSTRUMENT_ROLE = 'Forward Deployed Engineer & TeamLead';
 const IT_HOZYAEVA_TALK = { href: 'https://youtu.be/XQ9E-r7i0oE', videoId: 'XQ9E-r7i0oE' };
 const JS_MENTORING_STREAM = { href: 'https://www.youtube.com/live/W2y0QlShyd0', videoId: 'W2y0QlShyd0' };
 const SIX_SENIORS_CHANNEL = 'https://www.youtube.com/@6seniors';
@@ -270,13 +269,12 @@ const translations: Record<Lang, Translations> = {
         },
         hero: {
             badge: 'Available for work',
-            role: PRIMARY_ROLE.en,
+            role: PROFILE_ROLES,
             resume: 'Resume',
             name: 'Eduard Chervonenko',
             firstName: 'Eduard',
             lastName: 'Chervonenko',
-            mentorRole: 'Mentor',
-            desc: 'At Center-Instrument, I work directly with the client, lead the team and write code for the online store.',
+            desc: 'I work directly with clients, build web applications and lead engineering teams.',
             cta: 'Contact me',
             viewExperience: 'Experience',
             scroll: 'scroll'
@@ -292,8 +290,8 @@ const translations: Record<Lang, Translations> = {
             ),
             p2: (
                 <>
-                    At <a href="#projects/center-instrument">Center-Instrument</a>, I lead the engineering and catalog teams. I built a tool that lets editors check supplier spreadsheets for errors
-                    and update prices and stock in bulk.
+                    As a <strong>FullStack Developer</strong>, I build interfaces, APIs and databases. As a <strong>TeamLead</strong>, I help the team plan releases, review code and make architectural
+                    decisions.
                 </>
             ),
             p3: (
@@ -333,10 +331,12 @@ const translations: Record<Lang, Translations> = {
         experience: {
             label: 'Career',
             workTitle: 'Work Experience',
+            viewProject: 'View project',
             now: 'now',
             work: [
                 {
-                    role: PRIMARY_ROLE.en,
+                    role: CENTER_INSTRUMENT_ROLE,
+                    projectSlug: 'center-instrument',
                     company: 'Center-Instrument · Part-time',
                     logo: centerInstrumentLogo,
                     period: 'Feb 2026 — Present',
@@ -363,12 +363,12 @@ const translations: Record<Lang, Translations> = {
                     ]
                 },
                 {
-                    role: 'Fullstack Developer',
+                    role: 'FullStack Developer',
                     company: 'SG-Group',
                     period: 'Jan 2021 — Jul 2021',
                     current: false,
                     bullets: [
-                        'Built fullstack sites and admin panels from scratch for medium-sized and large businesses in the region (pharmacies, retail stores, and others).',
+                        'Built websites and admin panels from scratch for regional businesses, including pharmacies and retailers.',
                         'Integrated third-party services via APIs to meet client needs (Yandex Maps, email notification services, and others).',
                         'Introduced Git and Scrum to the team.',
                         'Mentored new developers and helped them get up to speed on projects.'
@@ -388,7 +388,7 @@ const translations: Record<Lang, Translations> = {
                     contribution: 'I build the frontend and backend for real-time games. Players create a room and share a code so friends can join from their browsers.',
                     icon: <img src={partySideLogo} alt="" width="40" height="40" />,
                     title: PARTYSIDE.title,
-                    role: 'Fullstack Developer',
+                    role: 'FullStack Developer',
                     period: 'Feb 2026 — Present',
                     desc: PARTYSIDE.description.en,
                     tags: ['React', 'TypeScript', 'Node.js', 'Express', 'Socket.IO', 'Three.js'],
@@ -400,7 +400,7 @@ const translations: Record<Lang, Translations> = {
                     contribution: 'I led the team through the first release. Clients can book appointments in Telegram, and salon staff can manage the schedule in the admin panel.',
                     icon: <img src={manipulaLogo} alt="" width="40" height="40" />,
                     title: 'ManipulA',
-                    role: 'Team Lead',
+                    role: 'TeamLead',
                     period: 'Dec 2025 — Present',
                     desc: 'Telegram bot for a massage salon with booking, scheduling and admin panel. MVP launched in one week with a full team workflow.',
                     tags: ['NestJS', 'React', 'PostgreSQL', 'Docker', 'Telegram Bot API']
@@ -413,7 +413,7 @@ const translations: Record<Lang, Translations> = {
                         'I built an XLSX import tool for the catalog team. Editors can check supplier price lists for errors before saving and update prices and stock by SKU without overwriting product descriptions.',
                     icon: <img src={centerInstrumentLogo} alt="" width="40" height="40" />,
                     title: 'Center-Instrument',
-                    role: PRIMARY_ROLE.en,
+                    role: CENTER_INSTRUMENT_ROLE,
                     period: 'Feb 2026 — Present',
                     desc: 'Online industrial tool store for individual and business customers.',
                     tags: ['Next.js', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL']
@@ -422,12 +422,12 @@ const translations: Record<Lang, Translations> = {
                     slug: '6seniors',
                     shortTitle: '6Seniors',
                     summary: 'JavaScript mentoring',
-                    contribution: 'I host live coding sessions and show how to build a fullstack application step by step, from JavaScript fundamentals to React and NestJS.',
+                    contribution: 'I host live coding sessions and show how to build a web application step by step, from JavaScript fundamentals to React and NestJS.',
                     icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
                     title: '6Seniors · JS Mentoring from Scratch',
                     role: 'Mentor',
                     period: 'Jun 2024 — Present',
-                    desc: '6Seniors — mentoring entry-level developers from zero to junior/middle, building a real fullstack project step by step with best practices and live coding.',
+                    desc: 'At 6Seniors, I mentor beginners as they build an application with a React frontend and a NestJS API.',
                     tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Mentoring'],
                     link: SIX_SENIORS_CHANNEL
                 }
@@ -447,7 +447,7 @@ const translations: Record<Lang, Translations> = {
                 title: 'JS Mentoring — Map, Set, Big O and React · 6Seniors',
                 role: 'Mentor',
                 period: 'Jun 2024 — Present',
-                desc: '6Seniors — mentoring entry-level developers from zero to junior/middle, building a real fullstack project step by step with best practices and live coding.',
+                desc: 'A live coding session on JavaScript’s Map and Set, Big O notation and React.',
                 tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Mentoring']
             }
         ],
@@ -496,13 +496,12 @@ const translations: Record<Lang, Translations> = {
         },
         hero: {
             badge: 'Открыт к работе',
-            role: PRIMARY_ROLE.ru,
+            role: PROFILE_ROLES,
             resume: 'Резюме',
             name: 'Эдуард Червоненко',
             firstName: 'Эдуард',
             lastName: 'Червоненко',
-            mentorRole: 'Ментор',
-            desc: 'В «Центр-Инструменте» работаю напрямую с заказчиком, руковожу командой и сам пишу код для интернет-магазина.',
+            desc: 'Работаю напрямую с заказчиками, создаю веб-приложения и руковожу командами.',
             cta: 'Связаться',
             viewExperience: 'Опыт работы',
             scroll: 'листай'
@@ -518,8 +517,8 @@ const translations: Record<Lang, Translations> = {
             ),
             p2: (
                 <>
-                    В <a href="#projects/center-instrument">«Центр-Инструменте»</a> руковожу разработчиками и контент-командой. Для редакторов каталога автоматизировал проверку прайсов поставщиков и
-                    массовое обновление цен и остатков.
+                    Как <strong>FullStack Developer</strong> создаю интерфейсы, пишу API и проектирую базы данных. В роли <strong>TeamLead</strong> помогаю команде планировать релизы, провожу ревью
+                    кода и отвечаю за архитектуру.
                 </>
             ),
             p3: (
@@ -530,7 +529,7 @@ const translations: Record<Lang, Translations> = {
             ),
             speakingAndMentoring: (
                 <>
-                    Помогаю начинающим разработчикам, выступаю с техническими докладами и веду{' '}
+                    Помогаю новичкам освоить веб-разработку, выступаю с техническими докладами и веду{' '}
                     <a href="https://t.me/s/edcore_blog" target="_blank" rel="noopener noreferrer">
                         Telegram-канал
                     </a>
@@ -559,16 +558,18 @@ const translations: Record<Lang, Translations> = {
         experience: {
             label: 'Карьера',
             workTitle: 'Опыт работы',
+            viewProject: 'Подробнее о проекте',
             now: 'сейчас',
             work: [
                 {
-                    role: PRIMARY_ROLE.ru,
+                    role: CENTER_INSTRUMENT_ROLE,
+                    projectSlug: 'center-instrument',
                     company: 'Центр-Инструмент · Частичная занятость',
                     logo: centerInstrumentLogo,
                     period: 'Фев 2026 — настоящее время',
                     current: true,
                     bullets: [
-                        'Вместе с заказчиком определяю приоритеты. Руковожу разработчиками и контент-командой, распределяю задачи и провожу ревью кода.',
+                        'Вместе с заказчиком определяю приоритеты. Руковожу командами разработки и контента, распределяю задачи и провожу ревью кода.',
                         'Спроектировал магазин для частных клиентов и компаний. Разработал каталог, корзину и оформление заказов на Next.js, TypeScript и Node.js с Prisma и PostgreSQL.',
                         'Сделал админ-панель, где редакторы проверяют XLSX-файлы и обновляют цены и остатки по артикулам, сохраняя остальные данные товаров.',
                         'Работал над интеграциями с Альфа-Банком, Яндекс Доставкой и DaData.',
@@ -576,7 +577,7 @@ const translations: Record<Lang, Translations> = {
                     ]
                 },
                 {
-                    role: 'Frontend-разработчик',
+                    role: 'Frontend Developer',
                     company: 'TXIX',
                     logo: txixLogo,
                     period: 'Фев 2024 — настоящее время',
@@ -589,7 +590,7 @@ const translations: Record<Lang, Translations> = {
                     ]
                 },
                 {
-                    role: 'Fullstack-разработчик',
+                    role: 'FullStack Developer',
                     company: 'SG-Group',
                     period: 'Янв 2021 — Июл 2021',
                     current: false,
@@ -597,7 +598,7 @@ const translations: Record<Lang, Translations> = {
                         'С нуля разрабатывал сайты и админ-панели для среднего и крупного бизнеса области (аптеки, магазины и др.).',
                         'Интегрировал сторонние сервисы через API под задачи клиентов (Яндекс Карты, сервисы email-уведомлений и др.).',
                         'Внедрил Git и Scrum в команде.',
-                        'Менторил новых разработчиков и помогал им включаться в работу над проектами.'
+                        'Помогал новым участникам команды освоиться в проектах и разобраться в коде.'
                     ]
                 }
             ]
@@ -614,7 +615,7 @@ const translations: Record<Lang, Translations> = {
                     contribution: 'Разрабатываю клиент и сервер для игр в реальном времени. Игрок создаёт комнату и делится кодом с друзьями, чтобы они могли подключиться в браузере.',
                     icon: <img src={partySideLogo} alt="" width="40" height="40" />,
                     title: PARTYSIDE.title,
-                    role: 'Fullstack Developer',
+                    role: 'FullStack Developer',
                     period: 'Фев 2026 — н.в.',
                     desc: PARTYSIDE.description.ru,
                     tags: ['React', 'TypeScript', 'Node.js', 'Express', 'Socket.IO', 'Three.js'],
@@ -626,7 +627,7 @@ const translations: Record<Lang, Translations> = {
                     contribution: 'Руководил командой при запуске первой версии. Клиенты записываются через Telegram, а сотрудники салона управляют расписанием в админ-панели.',
                     icon: <img src={manipulaLogo} alt="" width="40" height="40" />,
                     title: 'ManipulA',
-                    role: 'Тимлид',
+                    role: 'TeamLead',
                     period: 'Дек 2025 — н.в.',
                     desc: 'Telegram-бот для массажного салона с бронированием, расписанием и админ-панелью. MVP запущен за неделю.',
                     tags: ['NestJS', 'React', 'PostgreSQL', 'Docker', 'Telegram Bot API']
@@ -635,12 +636,12 @@ const translations: Record<Lang, Translations> = {
                     slug: 'center-instrument',
                     summary: 'Интернет-магазин',
                     contribution:
-                        'Вместе с заказчиком определяю приоритеты, руковожу разработчиками и контент-командой. Спроектировал архитектуру магазина, разработал каталог, корзину и оформление заказов.',
+                        'Вместе с заказчиком определяю приоритеты, руковожу командами разработки и контента. Спроектировал архитектуру магазина, разработал каталог, корзину и оформление заказов.',
                     outcome:
                         'Для редакторов каталога добавил импорт прайсов поставщиков из XLSX. Теперь редакторы видят ошибки до сохранения и могут обновить цены и остатки по артикулам, не затрагивая описания товаров.',
                     icon: <img src={centerInstrumentLogo} alt="" width="40" height="40" />,
                     title: 'Центр-Инструмент',
-                    role: PRIMARY_ROLE.ru,
+                    role: CENTER_INSTRUMENT_ROLE,
                     period: 'Фев 2026 — н.в.',
                     desc: 'Интернет-магазин промышленного инструмента для частных клиентов и компаний.',
                     tags: ['Next.js', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL']
@@ -649,12 +650,12 @@ const translations: Record<Lang, Translations> = {
                     slug: '6seniors',
                     shortTitle: '6Seniors',
                     summary: 'Менторинг по JavaScript',
-                    contribution: 'Провожу прямые эфиры с разбором кода и показываю, как собрать fullstack-приложение шаг за шагом, от основ JavaScript до React и NestJS.',
+                    contribution: 'Провожу прямые эфиры с разбором кода. Начинаем с основ JavaScript и шаг за шагом собираем веб-приложение.',
                     icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
                     title: '6Seniors · JS-менторинг с нуля',
                     role: 'Ментор',
                     period: 'Июн 2024 — н.в.',
-                    desc: '6Seniors — менторинг начинающих разработчиков от нуля до junior/middle, пошаговое создание fullstack-проекта с лучшими практиками и live coding.',
+                    desc: 'В 6Seniors помогаю новичкам создать приложение с интерфейсом на React и API на NestJS.',
                     tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Менторинг'],
                     link: SIX_SENIORS_CHANNEL
                 }
@@ -674,7 +675,7 @@ const translations: Record<Lang, Translations> = {
                 title: 'JS-менторинг — Map, Set, Big O и React · 6Seniors',
                 role: 'Ментор',
                 period: 'Июн 2024 — н.в.',
-                desc: '6Seniors — менторинг начинающих разработчиков от нуля до junior/middle, пошаговое создание fullstack-проекта с лучшими практиками и live coding.',
+                desc: 'На примерах кода разбираем Map и Set в JavaScript, оценку сложности алгоритмов и React.',
                 tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Менторинг']
             }
         ],
