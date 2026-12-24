@@ -10,7 +10,7 @@ import partyPreview from '@/assets/partyside-preview.jpg';
 import centerInstrumentPreview from '@/assets/center-instrument-preview.jpg';
 import './FrontEdOS.css';
 
-const RESUME_URL = 'https://drive.google.com/drive/folders/1KZ_eu9n9IdUYwfX7PUSVSgQC4hz5nBMp';
+const CORE_STACK = new Set(['TypeScript', 'React', 'Next.js', 'Node.js', 'NestJS', 'PostgreSQL', 'Prisma']);
 const FEATURED_PREVIEWS: Partial<Record<ProjectItem['slug'], string>> = {
     partyside: partyPreview,
     'center-instrument': centerInstrumentPreview
@@ -183,12 +183,13 @@ function ContactIcon({ href }: { href: string }) {
     );
 }
 
-function Tags({ items, withLogos = false }: { items: string[]; withLogos?: boolean }) {
+function Tags({ items, coreLabel }: { items: string[]; coreLabel?: string }) {
     return (
-        <div className={`os-tags${withLogos ? ' os-tags--logos' : ''}`}>
+        <div className={`os-tags${coreLabel ? ' os-tags--logos' : ''}`}>
             {items.map((tag) => (
-                <span key={tag}>
-                    {withLogos && <TechnologyIcon name={tag} />}
+                <span key={tag} className={coreLabel && CORE_STACK.has(tag) ? 'os-core-tag' : undefined}>
+                    {coreLabel && CORE_STACK.has(tag) && <span className="os-sr-only">{coreLabel} </span>}
+                    {coreLabel && <TechnologyIcon name={tag} />}
                     {tag}
                 </span>
             ))}
@@ -335,7 +336,10 @@ function SkillsPage() {
     const { t } = useLang();
     return (
         <>
-            <PageHeading label={t.skills.label} title={t.skills.title} />
+            <div className="os-skills-heading">
+                <PageHeading label={t.skills.label} title={t.skills.title} />
+                <span className="os-core-key">{t.skills.core}</span>
+            </div>
             <div className="os-skills-grid">
                 {t.skills.groups.map((group, index) => (
                     <article className="os-skill" key={group.title}>
@@ -346,9 +350,18 @@ function SkillsPage() {
                             <span className="os-eyebrow">0{index + 1}</span>
                         </div>
                         <h2>{group.title}</h2>
-                        <Tags items={group.tags} withLogos />
+                        <Tags items={group.tags} coreLabel={t.skills.core} />
                     </article>
                 ))}
+                <article className="os-skill os-ai-tools">
+                    <span className="os-skill-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round">
+                            <path d="M10 4c1 6 2 8 8 9-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-9ZM19 2v6m-3-3h6m-2 12v4m-2-2h4" />
+                        </svg>
+                    </span>
+                    <h2>{t.skills.aiTitle}</h2>
+                    <p>{t.skills.aiUsage}</p>
+                </article>
             </div>
         </>
     );
@@ -534,11 +547,11 @@ function MentoringPage() {
 function ContactLinks({ quick = false }: { quick?: boolean }) {
     const { t } = useLang();
     const items = quick ? t.contact.items.filter((item) => item.quick) : t.contact.items;
-    const contacts = [...items, { label: t.hero.resume, value: 'Google Drive', href: RESUME_URL }];
+    const contacts = [...items, { label: t.hero.resume, value: 'PDF · Google Drive', href: t.hero.resumeUrl }];
     return (
         <div className="os-contacts">
             {contacts.map((contact) => (
-                <ExternalLink href={contact.href} className={`os-contact-link${contact.href === RESUME_URL ? ' os-contact-link--resume' : ''}`} key={contact.label}>
+                <ExternalLink href={contact.href} className={`os-contact-link${contact.href === t.hero.resumeUrl ? ' os-contact-link--resume' : ''}`} key={contact.label}>
                     <ContactIcon href={contact.href} />
                     <div>
                         <span>{contact.label}</span>

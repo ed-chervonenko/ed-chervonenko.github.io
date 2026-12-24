@@ -66,6 +66,21 @@ export default function TechnologyIcon({ name }: { name: string }) {
     const logo = LOGOS[name];
     if (logo) return <img className="os-tech-icon" src={logo} width="20" height="20" alt="" />;
 
+    if (name === 'Prisma' || name === 'Socket.IO' || name === 'Express') {
+        return (
+            <svg className="os-tech-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+                {name === 'Prisma' && <path d="M3 16 13 2l8 17-13 3zM13 2 8 22l13-3" />}
+                {name === 'Socket.IO' && (
+                    <>
+                        <circle cx="12" cy="12" r="10.5" />
+                        <path d="m17 5-7 6 3.5.4zM7 19l7-6-3.5-.4z" fill="currentColor" stroke="none" />
+                    </>
+                )}
+                {name === 'Express' && <path d="M2 12h9a4.5 5.5 0 1 0-9 0c0 6 6 7.5 9 3m2-9 9 12m0-12-9 12" />}
+            </svg>
+        );
+    }
+
     if (name !== 'REST API' && name !== 'VPS / VDS') return null;
 
     return (

@@ -525,7 +525,7 @@
     flex-wrap: wrap;
     gap: 7px;
 }
-.os-tags span {
+.os-tags > span {
     padding: 4px 10px;
     border: 1px solid var(--os-line);
     border-radius: 5px;
@@ -627,6 +627,46 @@
     font: 0.7em/1.7 var(--os-mono);
     text-wrap: balance;
 }
+.os-skills-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: clamp(18px, 3dvh, 30px);
+}
+.os-skills-heading .os-page-heading {
+    margin-bottom: 0;
+}
+.os-core-key,
+.os-tags > .os-core-tag {
+    color: var(--os-accent);
+    background: var(--os-soft-accent);
+    border: 1px solid color-mix(in srgb, var(--os-accent) 48%, var(--os-line));
+}
+.os-core-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font: 500 0.82em/1.6 var(--os-mono);
+}
+.os-core-key::before,
+.os-core-tag::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    background: currentColor;
+}
+.os-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
 .os-skills-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -634,7 +674,7 @@
 }
 .os-skill {
     --skill-color: #d5ad36;
-    padding: clamp(20px, 2vw, 40px);
+    padding: clamp(16px, min(1.7vw, 2.4dvh), 32px);
     border: 1px solid var(--os-line);
     border-radius: 12px;
     background: var(--os-surface-raised);
@@ -673,6 +713,22 @@
 }
 .os-skill h2 {
     margin-bottom: 20px;
+}
+.os-skill.os-ai-tools {
+    --skill-color: var(--os-purple);
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 14px;
+}
+.os-ai-tools h2 {
+    margin: 0;
+}
+.os-ai-tools p {
+    font-size: 0.93em;
+    line-height: 1.6;
+    color: var(--os-muted);
 }
 .os-career {
     --project-height: clamp(80px, min(15.4dvh, 13cqw), 150px);
@@ -1313,6 +1369,12 @@ span.os-company-logo {
     }
 }
 @container document (max-width: 940px) {
+    .os-skill.os-ai-tools {
+        grid-template-columns: auto 1fr;
+    }
+    .os-ai-tools p {
+        grid-column: 1 / -1;
+    }
     .os-skills-grid,
     .os-contacts {
         grid-template-columns: repeat(2, minmax(0, 1fr));

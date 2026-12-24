@@ -173,6 +173,7 @@ export interface Translations {
         badge: string;
         role: string;
         resume: string;
+        resumeUrl: string;
         name: string;
         firstName: string;
         lastName: string;
@@ -193,6 +194,9 @@ export interface Translations {
     skills: {
         label: string;
         title: string;
+        core: string;
+        aiTitle: string;
+        aiUsage: string;
         groups: SkillGroup[];
     };
     experience: {
@@ -247,6 +251,15 @@ const IT_HOZYAEVA_TALK = { href: 'https://youtu.be/XQ9E-r7i0oE', videoId: 'XQ9E-
 const JS_MENTORING_STREAM = { href: 'https://www.youtube.com/live/W2y0QlShyd0', videoId: 'W2y0QlShyd0' };
 const SIX_SENIORS_CHANNEL = 'https://www.youtube.com/@6seniors';
 
+const skillGroups = (lang: Lang): SkillGroup[] => [
+    { icon: ICONS.zap, title: lang === 'ru' ? 'Языки' : 'Languages', tags: ['TypeScript', 'JavaScript', 'Python', 'PHP', 'Go'] },
+    { icon: ICONS.palette, title: lang === 'ru' ? 'Фронтенд' : 'Frontend', tags: ['React', 'Next.js', 'Vue.js', 'Redux / RTK', 'Zustand', 'SCSS', 'Ant Design', 'MUI'] },
+    { icon: ICONS.server, title: lang === 'ru' ? 'Бэкенд' : 'Backend', tags: ['Node.js', 'NestJS', 'Express', 'Socket.IO', 'FastAPI', 'REST API', 'GraphQL'] },
+    { icon: ICONS.database, title: lang === 'ru' ? 'Базы данных и ORM' : 'Databases & ORM', tags: ['PostgreSQL', 'Prisma', 'MySQL', 'SQLite', 'MongoDB'] },
+    { icon: ICONS.rocket, title: 'DevOps', tags: ['Docker', 'GitLab CI/CD', 'Linux', 'VPS / VDS'] },
+    { icon: ICONS.wrench, title: lang === 'ru' ? 'Инструменты' : 'Tools', tags: ['Git', 'ESLint', 'Prettier', 'Vite', 'Webpack', 'Figma'] }
+];
+
 const getContactItems = (telegramChannelLabel: string): ContactItem[] => [
     { quick: true, icon: ICONS.send, label: 'Telegram', value: '@ed_chervonenko', href: 'https://t.me/ed_chervonenko' },
     { quick: true, icon: ICONS.megaphone, label: telegramChannelLabel, value: '@edcore_blog', href: 'https://t.me/edcore_blog' },
@@ -271,6 +284,7 @@ const translations: Record<Lang, Translations> = {
             badge: 'Available for work',
             role: PROFILE_ROLES,
             resume: 'Resume',
+            resumeUrl: 'https://drive.google.com/file/d/1qW_MFsPYNjxSDncUZIkTCwtmT1qVXhN2/view',
             name: 'Eduard Chervonenko',
             firstName: 'Eduard',
             lastName: 'Chervonenko',
@@ -319,14 +333,10 @@ const translations: Record<Lang, Translations> = {
         skills: {
             label: 'Tech Stack',
             title: 'Skills & Technologies',
-            groups: [
-                { icon: ICONS.zap, title: 'Languages', tags: ['JavaScript', 'TypeScript', 'Python', 'PHP', 'Go'] },
-                { icon: ICONS.palette, title: 'Frontend', tags: ['React', 'Next.js', 'Vue.js', 'Redux / RTK', 'Zustand', 'SCSS', 'Ant Design', 'MUI'] },
-                { icon: ICONS.server, title: 'Backend', tags: ['NestJS', 'FastAPI', 'Node.js', 'REST API', 'GraphQL'] },
-                { icon: ICONS.database, title: 'Databases', tags: ['PostgreSQL', 'MySQL', 'SQLite', 'MongoDB'] },
-                { icon: ICONS.rocket, title: 'DevOps', tags: ['Docker', 'GitLab CI/CD', 'Linux', 'VPS / VDS'] },
-                { icon: ICONS.wrench, title: 'Tools', tags: ['Git', 'ESLint', 'Prettier', 'Vite', 'Webpack', 'Figma'] }
-            ]
+            core: 'Core stack',
+            aiTitle: 'AI tools',
+            aiUsage: 'I use Codex and Claude Code to review changes, write tests and automate routine tasks. I connect them to external tools through MCP.',
+            groups: skillGroups('en')
         },
         experience: {
             label: 'Career',
@@ -422,10 +432,10 @@ const translations: Record<Lang, Translations> = {
                     slug: '6seniors',
                     shortTitle: '6Seniors',
                     summary: 'JavaScript mentoring',
-                    contribution: 'I host live coding sessions and show how to build a web application step by step, from JavaScript fundamentals to React and NestJS.',
+                    contribution: 'I teach JavaScript, React and NestJS in live sessions. I built an attendance dashboard for mentors and worked on the platform’s backend.',
                     icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
                     title: '6Seniors · JS Mentoring from Scratch',
-                    role: 'Mentor',
+                    role: 'Mentor / FullStack Developer',
                     period: 'Jun 2024 — Present',
                     desc: 'At 6Seniors, I mentor beginners as they build an application with a React frontend and a NestJS API.',
                     tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Mentoring'],
@@ -498,6 +508,7 @@ const translations: Record<Lang, Translations> = {
             badge: 'Открыт к работе',
             role: PROFILE_ROLES,
             resume: 'Резюме',
+            resumeUrl: 'https://drive.google.com/file/d/1wf1PcSoQLBshtMsQK5GeMraKgAQyKUT7/view',
             name: 'Эдуард Червоненко',
             firstName: 'Эдуард',
             lastName: 'Червоненко',
@@ -546,14 +557,10 @@ const translations: Record<Lang, Translations> = {
         skills: {
             label: 'Стек',
             title: 'Навыки и технологии',
-            groups: [
-                { icon: ICONS.zap, title: 'Языки', tags: ['JavaScript', 'TypeScript', 'Python', 'PHP', 'Go'] },
-                { icon: ICONS.palette, title: 'Фронтенд', tags: ['React', 'Next.js', 'Vue.js', 'Redux / RTK', 'Zustand', 'SCSS', 'Ant Design', 'MUI'] },
-                { icon: ICONS.server, title: 'Бэкенд', tags: ['NestJS', 'FastAPI', 'Node.js', 'REST API', 'GraphQL'] },
-                { icon: ICONS.database, title: 'Базы данных', tags: ['PostgreSQL', 'MySQL', 'SQLite', 'MongoDB'] },
-                { icon: ICONS.rocket, title: 'DevOps', tags: ['Docker', 'GitLab CI/CD', 'Linux', 'VPS / VDS'] },
-                { icon: ICONS.wrench, title: 'Инструменты', tags: ['Git', 'ESLint', 'Prettier', 'Vite', 'Webpack', 'Figma'] }
-            ]
+            core: 'Основной стек',
+            aiTitle: 'ИИ-инструменты',
+            aiUsage: 'Использую Codex и Claude Code для ревью кода, написания тестов и автоматизации рутины. Через MCP подключаю внешние инструменты.',
+            groups: skillGroups('ru')
         },
         experience: {
             label: 'Карьера',
@@ -650,10 +657,10 @@ const translations: Record<Lang, Translations> = {
                     slug: '6seniors',
                     shortTitle: '6Seniors',
                     summary: 'Менторинг по JavaScript',
-                    contribution: 'Провожу прямые эфиры с разбором кода. Начинаем с основ JavaScript и шаг за шагом собираем веб-приложение.',
+                    contribution: 'Веду прямые эфиры по JavaScript, React и NestJS. Создал для менторов панель учёта посещаемости и доработал бэкенд платформы.',
                     icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
                     title: '6Seniors · JS-менторинг с нуля',
-                    role: 'Ментор',
+                    role: 'Ментор / FullStack Developer',
                     period: 'Июн 2024 — н.в.',
                     desc: 'В 6Seniors помогаю новичкам создать приложение с интерфейсом на React и API на NestJS.',
                     tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Менторинг'],

@@ -77,8 +77,10 @@ const ProfileCardContent = ({ t }: { t: Translations }) => (
                 <span className="profile-link-key">{ICONS.github} GitHub</span>
                 <span className="profile-link-val">ed-chervonenko</span>
             </a>
-            <a href="https://drive.google.com/drive/folders/1KZ_eu9n9IdUYwfX7PUSVSgQC4hz5nBMp" target="_blank" rel="noopener noreferrer" className="profile-link">
-                <span className="profile-link-key">{ICONS.cv} CV / Resume</span>
+            <a href={t.hero.resumeUrl} target="_blank" rel="noopener noreferrer" className="profile-link">
+                <span className="profile-link-key">
+                    {ICONS.cv} {t.hero.resume} · PDF
+                </span>
                 <span className="profile-link-val">Google Drive</span>
             </a>
         </div>
