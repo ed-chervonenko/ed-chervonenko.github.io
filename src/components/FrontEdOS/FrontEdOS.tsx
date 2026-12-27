@@ -447,7 +447,9 @@ function ProjectPage({ project }: { project: ProjectItem }) {
                     <p>{project.desc}</p>
                     <h2>{t.projectCards.contribution}</h2>
                     <p>{project.contribution}</p>
-                    {project.outcome && <p>{project.outcome}</p>}
+                    {project.outcomes?.map((outcome) => (
+                        <p key={outcome}>{outcome}</p>
+                    ))}
                     <Tags items={project.tags} />
                     {project.link && (
                         <ExternalLink className="os-button os-button--primary" href={project.link}>

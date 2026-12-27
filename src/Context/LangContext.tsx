@@ -36,7 +36,7 @@ export interface ProjectItem {
     shortTitle?: string;
     summary: string;
     contribution: string;
-    outcome?: string;
+    outcomes?: string[];
     icon?: ReactNode;
     title: string;
     role: string;
@@ -244,9 +244,14 @@ interface LangContextValue {
 const LangContext = createContext<LangContextValue | undefined>(undefined);
 const PROFILE_ROLES = 'Forward Deployed Engineer · FullStack Developer · TeamLead';
 const CENTER_INSTRUMENT_ROLE = 'Forward Deployed Engineer & TeamLead';
+const CENTER_INSTRUMENT_PERFORMANCE = {
+    en: 'Optimized homepage image and JavaScript loading. Across three mobile Lighthouse runs per version, median LCP fell from 2.96 to 2.13\u00a0s and the median performance score rose from 83 to 99 out of 100.',
+    ru: 'Оптимизировал загрузку изображений и JavaScript на главной. В мобильном Lighthouse снизил LCP с 2,96 до 2,13\u00a0с и поднял оценку Performance с 83 до 99 баллов (медианы трёх запусков до и после).'
+};
 const IT_HOZYAEVA_TALK = { href: 'https://youtu.be/XQ9E-r7i0oE', videoId: 'XQ9E-r7i0oE' };
 const JS_MENTORING_STREAM = { href: 'https://www.youtube.com/live/W2y0QlShyd0', videoId: 'W2y0QlShyd0' };
 const SIX_SENIORS_CHANNEL = 'https://www.youtube.com/@6seniors';
+const SIX_SENIORS_PERIOD = { en: 'Jun 2024 — Sep 2026', ru: 'Июн 2024 — Сен 2026' };
 
 const skillGroups = (lang: Lang): SkillGroup[] => [
     { icon: ICONS.zap, title: lang === 'ru' ? 'Языки' : 'Languages', tags: ['TypeScript', 'JavaScript', 'Python', 'PHP', 'Go'] },
@@ -350,9 +355,9 @@ const translations: Record<Lang, Translations> = {
                     bullets: [
                         'Work directly with the client to set priorities. Lead the engineering and catalog teams, assign tasks and review code.',
                         'Designed the store architecture and built the catalog, cart and checkout for consumers and businesses using Next.js, TypeScript, Node.js, Prisma and PostgreSQL.',
-                        'Built an admin panel where editors can validate XLSX files and update prices and stock by SKU without overwriting other product details.',
+                        'Built an XLSX importer that validates prices and stock by SKU without overwriting other product data.',
                         'Worked on integrations with Alfa-Bank, Yandex Delivery and DaData.',
-                        'Reduced Largest Contentful Paint (LCP) and improved search rankings through technical SEO.'
+                        CENTER_INSTRUMENT_PERFORMANCE.en
                     ]
                 },
                 {
@@ -362,10 +367,10 @@ const translations: Record<Lang, Translations> = {
                     period: 'Feb 2024 — Present',
                     current: true,
                     bullets: [
-                        'Unified email, SMS, push notifications and messaging campaigns in one interface.',
-                        'Built the interface for a platform that automates internal workflows and helps employees collaborate.',
-                        'Modernized legacy frontends by migrating away from class components and reworking state management.',
-                        'Contributed reusable components to the internal UI kit.'
+                        'Unified email, SMS, push and messaging campaigns in one interface. Implemented A/B testing, campaign reporting and CSV exports.',
+                        'Migrated the events module and six administration sections to React and TypeScript. Applied role-based permissions to both page access and individual actions.',
+                        'Replaced React class components with function components and moved shared components into a UI kit.',
+                        'Built the interface for a platform that automates internal workflows and helps employees collaborate.'
                     ]
                 },
                 {
@@ -401,6 +406,19 @@ const translations: Record<Lang, Translations> = {
                     link: PARTYSIDE.url
                 },
                 {
+                    slug: '6seniors',
+                    shortTitle: '6Seniors',
+                    summary: 'JavaScript mentoring',
+                    contribution: 'I taught JavaScript, React and NestJS in live sessions. I built an attendance dashboard for mentors and worked on the platform’s backend.',
+                    icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
+                    title: '6Seniors · JS Mentoring from Scratch',
+                    role: 'Mentor / FullStack Developer',
+                    period: SIX_SENIORS_PERIOD.en,
+                    desc: 'At 6Seniors, I helped beginners build an application with a React frontend and a NestJS API.',
+                    tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Mentoring'],
+                    link: SIX_SENIORS_CHANNEL
+                },
+                {
                     slug: 'manipula',
                     summary: 'Bot MVP in one week',
                     contribution: 'I led the team through the first release. Clients can book appointments in Telegram, and salon staff can manage the schedule in the admin panel.',
@@ -415,27 +433,16 @@ const translations: Record<Lang, Translations> = {
                     slug: 'center-instrument',
                     summary: 'Online tool store',
                     contribution: 'I set priorities with the client and lead the engineering and catalog teams. I designed the store architecture and built the catalog, cart and checkout.',
-                    outcome:
+                    outcomes: [
                         'I built an XLSX import tool for the catalog team. Editors can check supplier price lists for errors before saving and update prices and stock by SKU without overwriting product descriptions.',
+                        CENTER_INSTRUMENT_PERFORMANCE.en
+                    ],
                     icon: <img src={centerInstrumentLogo} alt="" width="40" height="40" />,
                     title: 'Center-Instrument',
                     role: CENTER_INSTRUMENT_ROLE,
                     period: 'Feb 2026 — Present',
                     desc: 'Online industrial tool store for individual and business customers.',
                     tags: ['Next.js', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL']
-                },
-                {
-                    slug: '6seniors',
-                    shortTitle: '6Seniors',
-                    summary: 'JavaScript mentoring',
-                    contribution: 'I taught JavaScript, React and NestJS in live sessions. I built an attendance dashboard for mentors and worked on the platform’s backend.',
-                    icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
-                    title: '6Seniors · JS Mentoring from Scratch',
-                    role: 'Mentor / FullStack Developer',
-                    period: 'Jun 2024 — Present',
-                    desc: 'At 6Seniors, I helped beginners build an application with a React frontend and a NestJS API.',
-                    tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Mentoring'],
-                    link: SIX_SENIORS_CHANNEL
                 }
             ]
         },
@@ -452,7 +459,7 @@ const translations: Record<Lang, Translations> = {
                 ...JS_MENTORING_STREAM,
                 title: 'JS Mentoring — Map, Set, Big O and React · 6Seniors',
                 role: 'Mentor',
-                period: 'Jun 2024 — Present',
+                period: SIX_SENIORS_PERIOD.en,
                 desc: 'A live coding session on JavaScript’s Map and Set, Big O notation and React.',
                 tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Mentoring']
             }
@@ -571,9 +578,9 @@ const translations: Record<Lang, Translations> = {
                     bullets: [
                         'Вместе с заказчиком определяю приоритеты. Руковожу командами разработки и контента, распределяю задачи и провожу ревью кода.',
                         'Спроектировал магазин для частных клиентов и компаний. Разработал каталог, корзину и оформление заказов на Next.js, TypeScript и Node.js с Prisma и PostgreSQL.',
-                        'Сделал админ-панель, где редакторы проверяют XLSX-файлы и обновляют цены и остатки по артикулам, сохраняя остальные данные товаров.',
+                        'Автоматизировал импорт прайсов из XLSX. Редакторы видят ошибки до сохранения и обновляют цены и остатки по артикулам, сохраняя остальные данные товаров.',
                         'Работал над интеграциями с Альфа-Банком, Яндекс Доставкой и DaData.',
-                        'Ускорил загрузку основного контента страниц (LCP) и улучшил позиции магазина в поиске за счёт технического SEO.'
+                        CENTER_INSTRUMENT_PERFORMANCE.ru
                     ]
                 },
                 {
@@ -583,10 +590,10 @@ const translations: Record<Lang, Translations> = {
                     period: 'Фев 2024 — настоящее время',
                     current: true,
                     bullets: [
-                        'Объединил управление рассылками по email, SMS, push и мессенджерам в одном интерфейсе.',
-                        'Разработал интерфейс платформы для автоматизации внутренних бизнес-процессов и совместной работы сотрудников.',
-                        'Обновил легаси-фронтенд, перевёл классовые компоненты на функциональные и переработал управление состоянием.',
-                        'Разрабатывал переиспользуемые компоненты для внутреннего UI-кита.'
+                        'Объединил email, SMS, push и мессенджеры в одном интерфейсе. Реализовал A/B-тесты рассылок, просмотр статистики и экспорт данных в CSV.',
+                        'Перенёс на React и TypeScript раздел событий и шесть разделов администрирования. Настроил доступ к страницам и действиям в зависимости от роли пользователя.',
+                        'Перевёл классовые компоненты React на функциональные и вынес общие компоненты в UI-кит.',
+                        'Разработал интерфейс платформы для автоматизации внутренних бизнес-процессов и совместной работы сотрудников.'
                     ]
                 },
                 {
@@ -622,6 +629,19 @@ const translations: Record<Lang, Translations> = {
                     link: PARTYSIDE.url
                 },
                 {
+                    slug: '6seniors',
+                    shortTitle: '6Seniors',
+                    summary: 'Менторинг по JavaScript',
+                    contribution: 'Вёл прямые эфиры по JavaScript, React и NestJS. Создал для менторов панель учёта посещаемости и доработал бэкенд платформы.',
+                    icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
+                    title: '6Seniors · JS-менторинг с нуля',
+                    role: 'Ментор / FullStack Developer',
+                    period: SIX_SENIORS_PERIOD.ru,
+                    desc: 'В 6Seniors помогал новичкам создать приложение с интерфейсом на React и API на NestJS.',
+                    tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Менторинг'],
+                    link: SIX_SENIORS_CHANNEL
+                },
+                {
                     slug: 'manipula',
                     summary: 'MVP бота за неделю',
                     contribution: 'Руководил командой при запуске первой версии. Клиенты записываются через Telegram, а сотрудники салона управляют расписанием в админ-панели.',
@@ -637,27 +657,16 @@ const translations: Record<Lang, Translations> = {
                     summary: 'Интернет-магазин',
                     contribution:
                         'Вместе с заказчиком определяю приоритеты, руковожу командами разработки и контента. Спроектировал архитектуру магазина, разработал каталог, корзину и оформление заказов.',
-                    outcome:
+                    outcomes: [
                         'Для редакторов каталога добавил импорт прайсов поставщиков из XLSX. Теперь редакторы видят ошибки до сохранения и могут обновить цены и остатки по артикулам, не затрагивая описания товаров.',
+                        CENTER_INSTRUMENT_PERFORMANCE.ru
+                    ],
                     icon: <img src={centerInstrumentLogo} alt="" width="40" height="40" />,
                     title: 'Центр-Инструмент',
                     role: CENTER_INSTRUMENT_ROLE,
                     period: 'Фев 2026 — н.в.',
                     desc: 'Интернет-магазин промышленного инструмента для частных клиентов и компаний.',
                     tags: ['Next.js', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL']
-                },
-                {
-                    slug: '6seniors',
-                    shortTitle: '6Seniors',
-                    summary: 'Менторинг по JavaScript',
-                    contribution: 'Вёл прямые эфиры по JavaScript, React и NestJS. Создал для менторов панель учёта посещаемости и доработал бэкенд платформы.',
-                    icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
-                    title: '6Seniors · JS-менторинг с нуля',
-                    role: 'Ментор / FullStack Developer',
-                    period: 'Июн 2024 — н.в.',
-                    desc: 'В 6Seniors помогал новичкам создать приложение с интерфейсом на React и API на NestJS.',
-                    tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Менторинг'],
-                    link: SIX_SENIORS_CHANNEL
                 }
             ]
         },
@@ -674,8 +683,8 @@ const translations: Record<Lang, Translations> = {
                 ...JS_MENTORING_STREAM,
                 title: 'JS-менторинг — Map, Set, Big O и React · 6Seniors',
                 role: 'Ментор',
-                period: 'Июн 2024 — н.в.',
-                desc: 'На примерах кода разбираем Map и Set в JavaScript, оценку сложности алгоритмов и React.',
+                period: SIX_SENIORS_PERIOD.ru,
+                desc: 'На примерах кода разобрал Map и Set в JavaScript, оценку сложности алгоритмов и React.',
                 tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Менторинг']
             }
         ],
