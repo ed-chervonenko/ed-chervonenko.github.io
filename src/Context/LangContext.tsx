@@ -170,7 +170,6 @@ export interface Translations {
         contact: string;
     };
     hero: {
-        badge: string;
         role: string;
         resume: string;
         resumeUrl: string;
@@ -221,16 +220,14 @@ export interface Translations {
         about: string;
         helpTitle: string;
         helpItems: string[];
-        disclaimer: string;
+        bookingStatus: string;
         priceTitle: string;
         prices: PriceItem[];
-        cta: string;
     };
     contact: {
         label: string;
         quick: string;
         title: string;
-        desc: string;
         items: ContactItem[];
     };
     footer: {
@@ -281,7 +278,6 @@ const translations: Record<Lang, Translations> = {
             contact: 'Contact'
         },
         hero: {
-            badge: 'Available for work',
             role: PROFILE_ROLES,
             resume: 'Resume',
             resumeUrl: 'https://drive.google.com/file/d/1qW_MFsPYNjxSDncUZIkTCwtmT1qVXhN2/view',
@@ -316,7 +312,7 @@ const translations: Record<Lang, Translations> = {
             ),
             speakingAndMentoring: (
                 <>
-                    I mentor developers, give technical talks and share what I learn on my{' '}
+                    I’ve mentored new developers. I give technical talks and share what I learn on my{' '}
                     <a href="https://t.me/s/edcore_blog" target="_blank" rel="noopener noreferrer">
                         Telegram channel
                     </a>
@@ -335,7 +331,7 @@ const translations: Record<Lang, Translations> = {
             title: 'Skills & Technologies',
             core: 'Core stack',
             aiTitle: 'AI tools',
-            aiUsage: 'I code with Codex, OpenCode and local LLMs like Qwen. I connect tools via MCP.',
+            aiUsage: 'I code with Codex, OpenCode and local LLMs like Qwen.',
             groups: skillGroups('en')
         },
         experience: {
@@ -366,8 +362,8 @@ const translations: Record<Lang, Translations> = {
                     period: 'Feb 2024 — Present',
                     current: true,
                     bullets: [
-                        'Built interfaces for managing campaigns across email, SMS, push notifications and messaging apps.',
-                        'Built the frontend for a service that digitized organizational workflows.',
+                        'Unified email, SMS, push notifications and messaging campaigns in one interface.',
+                        'Built the interface for a platform that automates internal workflows and helps employees collaborate.',
                         'Modernized legacy frontends by migrating away from class components and reworking state management.',
                         'Contributed reusable components to the internal UI kit.'
                     ]
@@ -432,12 +428,12 @@ const translations: Record<Lang, Translations> = {
                     slug: '6seniors',
                     shortTitle: '6Seniors',
                     summary: 'JavaScript mentoring',
-                    contribution: 'I teach JavaScript, React and NestJS in live sessions. I built an attendance dashboard for mentors and worked on the platform’s backend.',
+                    contribution: 'I taught JavaScript, React and NestJS in live sessions. I built an attendance dashboard for mentors and worked on the platform’s backend.',
                     icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
                     title: '6Seniors · JS Mentoring from Scratch',
                     role: 'Mentor / FullStack Developer',
                     period: 'Jun 2024 — Present',
-                    desc: 'At 6Seniors, I mentor beginners as they build an application with a React frontend and a NestJS API.',
+                    desc: 'At 6Seniors, I helped beginners build an application with a React frontend and a NestJS API.',
                     tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Mentoring'],
                     link: SIX_SENIORS_CHANNEL
                 }
@@ -463,9 +459,9 @@ const translations: Record<Lang, Translations> = {
         ],
         mentoring: {
             label: 'Mentoring',
-            title: 'My Services',
-            about: "I help beginners learn frontend and backend development. I've worked in web development since 2021 and mentored developers since 2024. Several of my mentees have found jobs.",
-            helpTitle: 'What I help with',
+            title: 'Mentoring is on hold',
+            about: 'I started mentoring in 2024 and helped 15+ beginners learn frontend and backend development. Several of my mentees went on to find jobs.',
+            helpTitle: 'What we covered',
             helpItems: [
                 'Frontend fundamentals with JavaScript, TypeScript, React and Next.js',
                 'Backend development with Node.js and NestJS, plus APIs, authentication and PostgreSQL',
@@ -473,21 +469,19 @@ const translations: Record<Lang, Translations> = {
                 'Learning plans, practical exercises and code reviews',
                 'Interview preparation, resume feedback and recruiter introductions when possible'
             ],
-            disclaimer: "I do mentoring — helping you learn. I can't promise 100% employment like sketchy courses, especially now when the market is oversaturated with juniors.",
-            priceTitle: 'Pricing',
+            bookingStatus: 'Bookings closed',
+            priceTitle: 'Previous rates',
             prices: [
                 { name: 'Quick basic questions', value: 'Free' },
                 { name: 'Intro call', value: 'Free' },
                 { name: 'Group mentoring', value: '750 ₽/hr' },
                 { name: '1-on-1 sessions', value: '1500 ₽/hr' }
-            ],
-            cta: 'Book a session'
+            ]
         },
         contact: {
             label: 'Contact',
             quick: 'Quick access',
             title: "Let's work together",
-            desc: 'Open to new opportunities, freelance projects, and interesting collaborations.',
             items: getContactItems('Telegram Channel')
         },
         footer: {
@@ -505,7 +499,6 @@ const translations: Record<Lang, Translations> = {
             contact: 'Контакты'
         },
         hero: {
-            badge: 'Открыт к работе',
             role: PROFILE_ROLES,
             resume: 'Резюме',
             resumeUrl: 'https://drive.google.com/file/d/1wf1PcSoQLBshtMsQK5GeMraKgAQyKUT7/view',
@@ -540,7 +533,7 @@ const translations: Record<Lang, Translations> = {
             ),
             speakingAndMentoring: (
                 <>
-                    Помогаю новичкам освоить веб-разработку, выступаю с техническими докладами и веду{' '}
+                    Помогал новичкам освоить веб-разработку. Выступаю с техническими докладами и веду{' '}
                     <a href="https://t.me/s/edcore_blog" target="_blank" rel="noopener noreferrer">
                         Telegram-канал
                     </a>
@@ -559,7 +552,7 @@ const translations: Record<Lang, Translations> = {
             title: 'Навыки и технологии',
             core: 'Основной стек',
             aiTitle: 'ИИ-инструменты',
-            aiUsage: 'Пишу код с Codex, OpenCode и локальными LLM, включая Qwen. Подключаю инструменты через MCP.',
+            aiUsage: 'Пишу код с Codex, OpenCode и локальными LLM, включая Qwen.',
             groups: skillGroups('ru')
         },
         experience: {
@@ -590,8 +583,8 @@ const translations: Record<Lang, Translations> = {
                     period: 'Фев 2024 — настоящее время',
                     current: true,
                     bullets: [
-                        'Разработал интерфейсы для управления рассылками по email, SMS, push и мессенджерам.',
-                        'Разработал фронтенд сервиса для перевода рабочих процессов организаций в цифровой формат.',
+                        'Объединил управление рассылками по email, SMS, push и мессенджерам в одном интерфейсе.',
+                        'Разработал интерфейс платформы для автоматизации внутренних бизнес-процессов и совместной работы сотрудников.',
                         'Обновил легаси-фронтенд, перевёл классовые компоненты на функциональные и переработал управление состоянием.',
                         'Разрабатывал переиспользуемые компоненты для внутреннего UI-кита.'
                     ]
@@ -657,12 +650,12 @@ const translations: Record<Lang, Translations> = {
                     slug: '6seniors',
                     shortTitle: '6Seniors',
                     summary: 'Менторинг по JavaScript',
-                    contribution: 'Веду прямые эфиры по JavaScript, React и NestJS. Создал для менторов панель учёта посещаемости и доработал бэкенд платформы.',
+                    contribution: 'Вёл прямые эфиры по JavaScript, React и NestJS. Создал для менторов панель учёта посещаемости и доработал бэкенд платформы.',
                     icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
                     title: '6Seniors · JS-менторинг с нуля',
                     role: 'Ментор / FullStack Developer',
                     period: 'Июн 2024 — н.в.',
-                    desc: 'В 6Seniors помогаю новичкам создать приложение с интерфейсом на React и API на NestJS.',
+                    desc: 'В 6Seniors помогал новичкам создать приложение с интерфейсом на React и API на NestJS.',
                     tags: ['React', 'NestJS', 'TypeScript', 'Live Coding', 'Менторинг'],
                     link: SIX_SENIORS_CHANNEL
                 }
@@ -688,9 +681,9 @@ const translations: Record<Lang, Translations> = {
         ],
         mentoring: {
             label: 'Менторинг',
-            title: 'Мои услуги',
-            about: 'Помогаю начинающим освоить фронтенд и бэкенд. В веб-разработке с 2021 года, менторю с 2024-го. Несколько моих учеников уже трудоустроились.',
-            helpTitle: 'С чем помогаю',
+            title: 'Менторинг на паузе',
+            about: 'С 2024 года я помог 15+ ученикам освоить фронтенд и бэкенд. Несколько из них уже нашли работу.',
+            helpTitle: 'Что мы разбирали',
             helpItems: [
                 'Основы фронтенда на JavaScript и TypeScript, интерфейсы на React и Next.js',
                 'Бэкенд на Node.js и NestJS, API, авторизация и базы данных на PostgreSQL',
@@ -698,21 +691,19 @@ const translations: Record<Lang, Translations> = {
                 'План обучения, разбор задач и ревью кода',
                 'Подготовка к собеседованиям, помощь с резюме и знакомство с рекрутерами по возможности'
             ],
-            disclaimer: 'Я занимаюсь именно менторингом, то есть помощью с обучением. Обещать 100% трудоустройство как на «говно-курсах» я не могу, особенно сейчас, когда рынок перенасыщен джунами.',
-            priceTitle: 'Стоимость',
+            bookingStatus: 'Запись закрыта',
+            priceTitle: 'Прежние цены',
             prices: [
                 { name: 'Быстрые и базовые вопросы', value: 'Бесплатно' },
                 { name: 'Ознакомительный созвон', value: 'Бесплатно' },
                 { name: 'Групповой менторинг', value: '750 ₽/час' },
                 { name: 'Встречи 1 на 1', value: '1500 ₽/час' }
-            ],
-            cta: 'Записаться'
+            ]
         },
         contact: {
             label: 'Контакты',
             quick: 'Быстрый доступ',
             title: 'Давайте работать вместе',
-            desc: 'Открыт к новым возможностям, фрилансу и интересным коллаборациям.',
             items: getContactItems('Telegram-канал')
         },
         footer: {

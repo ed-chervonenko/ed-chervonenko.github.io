@@ -114,11 +114,6 @@ function Hero() {
                 </motion.div>
 
                 <motion.div className="hero-content" initial="hidden" animate="visible">
-                    <motion.div className="hero-badge" variants={fadeIn} custom={0}>
-                        <span className="hero-badge-dot" />
-                        {t.hero.badge}
-                    </motion.div>
-
                     <motion.p className="hero-subtitle" variants={fadeIn} custom={1}>
                         <RoleTag />
                     </motion.p>

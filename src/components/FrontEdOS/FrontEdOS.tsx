@@ -521,23 +521,20 @@ function MentoringPage() {
                             <li key={item}>{item}</li>
                         ))}
                     </ul>
-                    <p className="os-disclaimer">{m.disclaimer}</p>
                 </div>
                 <aside className="os-price-panel">
-                    <span className="os-eyebrow">{m.label} / 1:1</span>
+                    <span className="os-eyebrow os-booking-status">{m.bookingStatus}</span>
                     <h2>{m.priceTitle}</h2>
                     <dl className="os-prices">
                         {m.prices.map((price) => (
                             <div key={price.name}>
                                 <dt>{price.name}</dt>
-                                <dd>{price.value}</dd>
+                                <dd>
+                                    <s>{price.value}</s>
+                                </dd>
                             </div>
                         ))}
                     </dl>
-                    <ExternalLink href="https://t.me/ed_chervonenko" className="os-button os-button--primary">
-                        {m.cta}
-                        <Arrow diagonal />
-                    </ExternalLink>
                 </aside>
             </div>
         </>
@@ -569,7 +566,6 @@ function ContactPage() {
     return (
         <>
             <PageHeading label={t.contact.label} title={t.contact.title} />
-            <p className="os-contact-description">{t.contact.desc}</p>
             <ContactLinks />
         </>
     );
@@ -649,10 +645,6 @@ export default function FrontEdOS() {
                         <span>eduard / </span>
                         <b>{project?.slug ?? FILES[section]}</b>
                     </div>
-                    <a className="os-status" href="#contact">
-                        <span />
-                        {t.hero.badge}
-                    </a>
                     <div className="os-controls">
                         <button type="button" onClick={toggleLang} aria-label={ru ? 'Switch to English' : 'Переключить на русский'}>
                             {ru ? 'EN' : 'RU'}

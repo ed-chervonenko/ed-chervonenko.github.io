@@ -97,7 +97,7 @@
     line-height: 1.5;
 }
 
-.mentoring-disclaimer {
+.mentoring-status {
     font-size: 13px;
     color: var(--t1-5);
     line-height: 1.6;
@@ -135,20 +135,7 @@
     color: var(--a);
     font-weight: 700;
     white-space: nowrap;
-    transition: transform 0.2s var(--ease);
-}
-.mentoring-price-row:hover .mentoring-price-value {
-    transform: scale(1.08);
-}
-
-.mentoring-cta-wrap {
-    margin-top: auto;
-    padding-top: 24px;
-}
-.mentoring-cta-btn {
-    width: 100%;
-    justify-content: center;
-    text-decoration: none;
+    text-decoration-thickness: 1.5px;
 }
 
 /* ── RESPONSIVE ── */

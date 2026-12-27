@@ -100,37 +100,9 @@
     color: var(--os-accent);
     font-weight: 500;
 }
-.os-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--os-green);
-    font-size: 0.86em;
-    font-weight: 500;
-    line-height: 1.5;
-}
-.os-status > span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: currentColor;
-    box-shadow: 0 0 0 4px #23be7816;
-}
-[data-theme='light'] .os-status > span {
-    background: #13aa6b;
-}
-.os-titlebar .os-status {
-    min-height: 44px;
-    margin-left: auto;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-.os-titlebar .os-status:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
 .os-controls {
     display: flex;
+    margin-left: auto;
 }
 .os-controls button {
     display: grid;
@@ -1067,20 +1039,23 @@ span.os-company-logo {
 .os-mentor-intro {
     margin-bottom: 30px;
 }
-.os-disclaimer {
-    margin-top: 24px !important;
-    padding: 16px 18px;
-    border-left: 2px solid var(--os-purple);
-    background: var(--os-soft-accent);
-    color: var(--os-muted);
-    font-size: 0.85em;
-    line-height: 1.8;
-}
 .os-price-panel {
     padding: clamp(20px, 2vw, 40px);
     border: 1px solid var(--os-line);
     border-radius: 12px;
     background: var(--os-surface-raised);
+}
+.os-booking-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.os-booking-status::before {
+    content: '';
+    width: 3px;
+    height: 0.9em;
+    border-inline: 3px solid currentColor;
+    box-sizing: content-box;
 }
 .os-price-panel h2 {
     margin-top: 12px;
@@ -1100,20 +1075,14 @@ span.os-company-logo {
 .os-prices dt {
     color: var(--os-muted);
 }
+.os-prices s {
+    text-decoration-thickness: 1.5px;
+}
 .os-prices dd {
     margin: 0;
+    color: var(--os-muted);
     flex-shrink: 0;
     font-weight: 600;
-}
-.os-price-panel .os-button {
-    width: 100%;
-    margin-top: 24px;
-}
-.os-contact-description {
-    max-width: 65ch;
-    margin-bottom: 32px !important;
-    font-size: 1.08em;
-    line-height: 1.85;
 }
 .os-contacts {
     display: grid;
@@ -1293,14 +1262,6 @@ span.os-company-logo {
     }
     .os-controls svg {
         width: 18px;
-    }
-    .os-titlebar .os-status {
-        gap: 6px;
-        font-size: 11px;
-    }
-    .os-status > span {
-        width: 6px;
-        height: 6px;
     }
     .os-document-content {
         padding: clamp(13px, 4vw, 22px);
@@ -1576,8 +1537,7 @@ span.os-company-logo {
     .os-talks .os-project-heading h2 {
         font-size: 18px;
     }
-    .os-role,
-    .os-disclaimer {
+    .os-role {
         font-size: 13px;
     }
     .os-price-panel {
