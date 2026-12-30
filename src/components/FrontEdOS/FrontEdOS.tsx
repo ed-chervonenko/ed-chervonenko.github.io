@@ -27,6 +27,10 @@ const FILES = {
 type Section = keyof typeof FILES;
 const DOCK = Object.keys(FILES) as Section[];
 
+function shortRole(role: string) {
+    return role.replace('Forward Deployed Engineer', 'FDE').replace('FullStack Developer', 'FullStack');
+}
+
 function readRoute(): { section: Section; anchor?: 'projects'; slug?: string } {
     const hash = window.location.hash.slice(1);
     const [page, slug] = hash.split('/');
@@ -299,6 +303,7 @@ function HomePage() {
                             <ProjectCover project={project} preview={FEATURED_PREVIEWS[project.slug]} />
                             <span className="os-teaser-text">
                                 <strong>{project.title}</strong>
+                                <span className="os-card-role">{shortRole(project.role)}</span>
                                 <span>{project.summary}</span>
                             </span>
                             <Arrow diagonal />
@@ -324,7 +329,7 @@ function AboutPage() {
                 </div>
                 <figure className="os-photo">
                     <img src={portrait} alt={t.hero.name} width="420" height="420" />
-                    <figcaption>{t.hero.role}</figcaption>
+                    <figcaption>{shortRole(t.hero.role)}</figcaption>
                 </figure>
             </div>
             <Stats t={t} />
@@ -417,6 +422,7 @@ function CareerPage() {
                                 <ProjectCover project={project} />
                                 <div className="os-project-text">
                                     <h3>{project.shortTitle ?? project.title}</h3>
+                                    <span className="os-card-role">{shortRole(project.role)}</span>
                                     <span>{project.summary}</span>
                                 </div>
                                 <Arrow />

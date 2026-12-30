@@ -243,7 +243,7 @@ interface LangContextValue {
 
 const LangContext = createContext<LangContextValue | undefined>(undefined);
 const PROFILE_ROLES = 'Forward Deployed Engineer · FullStack Developer · TeamLead';
-const CENTER_INSTRUMENT_ROLE = 'Forward Deployed Engineer & TeamLead';
+const CENTER_INSTRUMENT_ROLE = 'Forward Deployed Engineer / TeamLead';
 const CENTER_INSTRUMENT_PERFORMANCE = {
     en: 'Optimized homepage image and JavaScript loading. Across three mobile Lighthouse runs per version, median LCP fell from 2.96 to 2.13\u00a0s and the median performance score rose from 83 to 99 out of 100.',
     ru: 'Оптимизировал загрузку изображений и JavaScript на главной. В мобильном Lighthouse снизил LCP с 2,96 до 2,13\u00a0с и поднял оценку Performance с 83 до 99 баллов (медианы трёх запусков до и после).'
@@ -353,11 +353,11 @@ const translations: Record<Lang, Translations> = {
                     period: 'Feb 2026 — Present',
                     current: true,
                     bullets: [
-                        'Work directly with the client to set priorities. Lead the engineering and catalog teams, assign tasks and review code.',
-                        'Designed the store architecture and built the catalog, cart and checkout for consumers and businesses using Next.js, TypeScript, Node.js, Prisma and PostgreSQL.',
-                        'Built an XLSX importer that validates prices and stock by SKU without overwriting other product data.',
-                        'Worked on integrations with Alfa-Bank, Yandex Delivery and DaData.',
-                        CENTER_INSTRUMENT_PERFORMANCE.en
+                        'I lead the engineering and content teams and agree on product priorities with the client.',
+                        'I own the architecture, development, integrations (Alfa-Bank, Yandex Delivery, DaData and others), rollout and support of an online industrial tool store.',
+                        'I define how we use AI coding agents. I translate the project architecture into rules for code organization and interactions between modules.',
+                        'I built a bot that standardizes supplier price lists and combines them into a single Excel file so content managers can manage products.',
+                        'I optimized image and JavaScript loading on the homepage. In mobile Lighthouse tests, LCP fell from 2.96 to 2.13\u00a0s and the performance score rose from 83 to 99. I also improved search visibility through technical SEO.'
                     ]
                 },
                 {
@@ -367,10 +367,11 @@ const translations: Record<Lang, Translations> = {
                     period: 'Feb 2024 — Present',
                     current: true,
                     bullets: [
-                        'Unified email, SMS, push and messaging campaigns in one interface. Implemented A/B testing, campaign reporting and CSV exports.',
-                        'Migrated the events module and six administration sections to React and TypeScript. Applied role-based permissions to both page access and individual actions.',
-                        'Replaced React class components with function components and moved shared components into a UI kit.',
-                        'Built the interface for a platform that automates internal workflows and helps employees collaborate.'
+                        'I work on an internal AI agent, leading the frontend effort and adapting the agent to the company’s architectural standards. I also develop plugins for OpenCode.',
+                        'I brought email, SMS, push notifications and messaging campaigns into one interface. I implemented A/B testing, analytics and CSV exports.',
+                        'I built the interface for a platform that automates internal workflows and helps employees collaborate. I implemented role-based access to sections and individual actions.',
+                        'I refactored legacy frontend projects, rewriting them in React and TypeScript and bringing the code in line with the team’s standards.',
+                        'I build internal tools for task management and knowledge sharing tailored to the company’s workflows. I also contribute to our in-house UI kit.'
                     ]
                 },
                 {
@@ -379,10 +380,9 @@ const translations: Record<Lang, Translations> = {
                     period: 'Jan 2021 — Jul 2021',
                     current: false,
                     bullets: [
-                        'Built websites and admin panels from scratch for regional businesses, including pharmacies and retailers.',
-                        'Integrated third-party services via APIs to meet client needs (Yandex Maps, email notification services, and others).',
-                        'Introduced Git and Scrum to the team.',
-                        'Mentored new developers and helped them get up to speed on projects.'
+                        'I built websites and admin panels from scratch for medium and large regional businesses, including pharmacy chains and retailers.',
+                        'I integrated third-party services via APIs, including Yandex Maps and email notification services.',
+                        'I introduced Git and Scrum to the team. I onboarded new hires, walked them through the codebase and helped them with their first tasks.'
                     ]
                 }
             ]
@@ -522,7 +522,7 @@ const translations: Record<Lang, Translations> = {
             title: 'Кто я',
             p1: (
                 <>
-                    Я <strong>Forward Deployed Engineer</strong>. Вместе с сотрудниками заказчика разбираю, какие задачи отнимают у них больше всего времени. Затем проектирую и внедряю инструменты,
+                    Как <strong>Forward Deployed Engineer</strong> вместе с сотрудниками заказчика разбираю, какие задачи отнимают у них больше всего времени. Затем проектирую и внедряю инструменты,
                     которые упрощают эту работу.
                 </>
             ),
@@ -576,11 +576,11 @@ const translations: Record<Lang, Translations> = {
                     period: 'Фев 2026 — настоящее время',
                     current: true,
                     bullets: [
-                        'Вместе с заказчиком определяю приоритеты. Руковожу командами разработки и контента, распределяю задачи и провожу ревью кода.',
-                        'Спроектировал магазин для частных клиентов и компаний. Разработал каталог, корзину и оформление заказов на Next.js, TypeScript и Node.js с Prisma и PostgreSQL.',
-                        'Автоматизировал импорт прайсов из XLSX. Редакторы видят ошибки до сохранения и обновляют цены и остатки по артикулам, сохраняя остальные данные товаров.',
-                        'Работал над интеграциями с Альфа-Банком, Яндекс Доставкой и DaData.',
-                        CENTER_INSTRUMENT_PERFORMANCE.ru
+                        'Руковожу командами разработки и контента. Согласую с заказчиком приоритеты развития интернет-магазина.',
+                        'Отвечаю за архитектуру, разработку, внедрение (Альфа-Банк, Яндекс Доставка, DaData и т. д.) и поддержку интернет-магазина промышленного инструмента.',
+                        'Выстраиваю процесс разработки с ИИ-агентами. На основе архитектуры проекта формулирую для них правила организации кода и взаимодействия модулей.',
+                        'Разработал для контент-менеджеров бота, который приводит прайс-листы поставщиков к единому формату и объединяет их в один Excel-файл для управления товарами.',
+                        'Оптимизировал загрузку изображений и JavaScript на главной странице. В мобильном Lighthouse снизил LCP с 2,96 до 2,13\u00a0с и повысил оценку Performance с 83 до 99 баллов. Улучшил видимость сайта в поисковой выдаче за счёт технического SEO.'
                     ]
                 },
                 {
@@ -590,10 +590,11 @@ const translations: Record<Lang, Translations> = {
                     period: 'Фев 2024 — настоящее время',
                     current: true,
                     bullets: [
-                        'Объединил email, SMS, push и мессенджеры в одном интерфейсе. Реализовал A/B-тесты рассылок, просмотр статистики и экспорт данных в CSV.',
-                        'Перенёс на React и TypeScript раздел событий и шесть разделов администрирования. Настроил доступ к страницам и действиям в зависимости от роли пользователя.',
-                        'Перевёл классовые компоненты React на функциональные и вынес общие компоненты в UI-кит.',
-                        'Разработал интерфейс платформы для автоматизации внутренних бизнес-процессов и совместной работы сотрудников.'
+                        'Участвую в разработке внутреннего ИИ-агента. Отвечаю за фронтенд-направление и адаптирую поведение агента под архитектурные стандарты компании. Также разрабатываю плагины для OpenCode.',
+                        'Объединил управление рассылками по email, SMS, push и мессенджерам в одном интерфейсе. Реализовал A/B-тестирование, аналитику и экспорт данных в CSV.',
+                        'Разработал интерфейс платформы для автоматизации внутренних бизнес-процессов и совместной работы сотрудников. Реализовал ролевую модель доступа к разделам и действиям пользователей.',
+                        'Провёл масштабный рефакторинг унаследованных фронтенд-проектов. Переписал их на современном стеке React и TypeScript и привёл код к единым стандартам команды.',
+                        'Разрабатываю внутренние инструменты для управления задачами и ведения базы знаний с учётом процессов компании. Участвую в создании собственного UI-кита компании.'
                     ]
                 },
                 {
@@ -602,10 +603,9 @@ const translations: Record<Lang, Translations> = {
                     period: 'Янв 2021 — Июл 2021',
                     current: false,
                     bullets: [
-                        'С нуля разрабатывал сайты и админ-панели для среднего и крупного бизнеса области (аптеки, магазины и др.).',
-                        'Интегрировал сторонние сервисы через API под задачи клиентов (Яндекс Карты, сервисы email-уведомлений и др.).',
-                        'Внедрил Git и Scrum в команде.',
-                        'Помогал новым участникам команды освоиться в проектах и разобраться в коде.'
+                        'С нуля разрабатывал сайты и админ-панели для среднего и крупного регионального бизнеса, включая аптечные сети и магазины.',
+                        'Интегрировал внешние сервисы через API, в том числе Яндекс Карты и сервисы email-уведомлений.',
+                        'Внедрил в команде Git и Scrum. Занимался онбордингом новых сотрудников, знакомил их с кодовой базой и помогал с первыми задачами.'
                     ]
                 }
             ]
