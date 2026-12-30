@@ -18,8 +18,8 @@ const FEATURED_PREVIEWS: Partial<Record<ProjectItem['slug'], string>> = {
 const FILES = {
     home: 'portfolio',
     about: 'about',
-    skills: 'tech-stack',
     experience: 'career',
+    skills: 'tech-stack',
     talks: 'talks',
     mentoring: 'mentoring',
     contact: 'contact'
@@ -266,18 +266,6 @@ function HomePage() {
                     )}
                 </div>
                 <Tags items={['React', 'TypeScript', 'Next.js', 'NestJS']} />
-                <div className="os-actions">
-                    <a className="os-button" href="#experience">
-                        <Folder section="experience" />
-                        {t.nav.experience}
-                        <Arrow />
-                    </a>
-                    <a className="os-button" href="#talks">
-                        <Folder section="talks" />
-                        {t.nav.talks}
-                        <Arrow />
-                    </a>
-                </div>
             </div>
             <aside className="os-quick-access" aria-labelledby="quick-title">
                 <h2 id="quick-title">{t.contact.quick}</h2>
@@ -286,7 +274,7 @@ function HomePage() {
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
                         <path d="m3 10 18-7-7 18-4-7-7-4zm7 4L21 3" />
                     </svg>
-                    {t.hero.cta}
+                    {t.nav.contact}
                 </a>
             </aside>
             <section className="os-featured" aria-labelledby="featured-title">
@@ -405,12 +393,6 @@ function CareerPage() {
                                     <li key={bullet}>{bullet}</li>
                                 ))}
                             </ul>
-                            {work.projectSlug && (
-                                <a className="os-text-link" href={`#projects/${work.projectSlug}`}>
-                                    {t.experience.viewProject}
-                                    <Arrow />
-                                </a>
-                            )}
                         </details>
                     ))}
                 </section>

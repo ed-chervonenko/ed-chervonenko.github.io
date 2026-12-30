@@ -177,7 +177,6 @@ export interface Translations {
         firstName: string;
         lastName: string;
         desc: string;
-        cta: string;
         viewExperience: string;
         scroll: string;
     };
@@ -201,7 +200,6 @@ export interface Translations {
     experience: {
         label: string;
         workTitle: string;
-        viewProject: string;
         now: string;
         work: WorkItem[];
     };
@@ -290,7 +288,6 @@ const translations: Record<Lang, Translations> = {
             firstName: 'Eduard',
             lastName: 'Chervonenko',
             desc: 'I work directly with clients, build web applications and lead engineering teams.',
-            cta: 'Contact me',
             viewExperience: 'Experience',
             scroll: 'scroll'
         },
@@ -299,8 +296,8 @@ const translations: Record<Lang, Translations> = {
             title: 'Who I am',
             p1: (
                 <>
-                    As a <strong>Forward Deployed Engineer</strong>, I work directly with the people who use the software. We identify the tasks that take up their time, then I design and build tools
-                    to make those tasks easier.
+                    I’ve been building software professionally since 2021. As a <strong>Forward Deployed Engineer</strong>, I work directly with clients to decide what to automate. I build the
+                    solution, roll it out and support it after launch.
                 </>
             ),
             p2: (
@@ -342,7 +339,6 @@ const translations: Record<Lang, Translations> = {
         experience: {
             label: 'Career',
             workTitle: 'Work Experience',
-            viewProject: 'View project',
             now: 'now',
             work: [
                 {
@@ -513,7 +509,6 @@ const translations: Record<Lang, Translations> = {
             firstName: 'Эдуард',
             lastName: 'Червоненко',
             desc: 'Работаю напрямую с заказчиками, создаю веб-приложения и руковожу командами.',
-            cta: 'Связаться',
             viewExperience: 'Опыт работы',
             scroll: 'листай'
         },
@@ -522,8 +517,8 @@ const translations: Record<Lang, Translations> = {
             title: 'Кто я',
             p1: (
                 <>
-                    Как <strong>Forward Deployed Engineer</strong> вместе с сотрудниками заказчика разбираю, какие задачи отнимают у них больше всего времени. Затем проектирую и внедряю инструменты,
-                    которые упрощают эту работу.
+                    С 2021 года занимаюсь коммерческой разработкой. Как <strong>Forward Deployed Engineer</strong> работаю напрямую с заказчиком. Вместе определяем, что стоит автоматизировать, а я
+                    отвечаю за реализацию, внедрение и поддержку.
                 </>
             ),
             p2: (
@@ -565,7 +560,6 @@ const translations: Record<Lang, Translations> = {
         experience: {
             label: 'Карьера',
             workTitle: 'Опыт работы',
-            viewProject: 'Подробнее о проекте',
             now: 'сейчас',
             work: [
                 {

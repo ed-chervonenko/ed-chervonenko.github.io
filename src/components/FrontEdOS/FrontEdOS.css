@@ -185,8 +185,7 @@
     width: 46%;
     height: auto;
 }
-.os-dock-item:hover :is(.os-folder, .os-game-icon),
-.os-actions a:hover .os-folder {
+.os-dock-item:hover :is(.os-folder, .os-game-icon) {
     transform: translateY(-2px) rotate(-4deg);
 }
 .os-document-content {
@@ -292,18 +291,6 @@
 .os-profile-stats strong {
     color: var(--os-ink);
     font-weight: 700;
-}
-.os-actions {
-    display: flex;
-    gap: 14px;
-}
-.os-actions .os-button {
-    --folder-size: 26px;
-    padding-inline: clamp(14px, 1.3vw, 24px);
-    background: var(--os-surface-raised);
-}
-.os-actions .os-button > svg {
-    color: var(--os-accent);
 }
 .os-button {
     display: inline-flex;
@@ -784,9 +771,6 @@
 .os-work .os-list {
     margin: 0 0 24px;
     font-size: 0.94em;
-}
-.os-work .os-text-link {
-    margin: -16px 0 12px;
 }
 .os-work-meta > span:first-child {
     font-size: 0.86em;
@@ -1636,21 +1620,6 @@ span.os-company-logo {
         font-size: 11px;
         padding: 2px 6px;
     }
-    .os-actions {
-        gap: 9px;
-        width: 100%;
-    }
-    .os-actions .os-button {
-        flex: 1;
-        font-size: 13px;
-        --folder-size: 21px;
-        padding: 6px 8px;
-        gap: 6px;
-    }
-    .os-actions .os-button > svg {
-        width: 14px;
-        margin-left: auto;
-    }
     .os-quick-access {
         padding-top: 12px;
         gap: 4px;
@@ -1712,13 +1681,8 @@ span.os-company-logo {
     }
 }
 @container document (max-width: 270px) {
-    .os-actions .os-button > svg,
     .os-quick-access .os-button svg {
         display: none;
-    }
-    .os-actions .os-button {
-        padding-inline: 5px;
-        font-size: 12px;
     }
     .os-quick-access h2 {
         font-size: 11px;
