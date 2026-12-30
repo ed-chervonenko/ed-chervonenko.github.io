@@ -370,8 +370,7 @@ const translations: Record<Lang, Translations> = {
                     period: 'Jan 2021 — Jul 2021',
                     current: false,
                     bullets: [
-                        'I built websites and admin panels from scratch for medium and large regional businesses, including pharmacy chains and retailers.',
-                        'I integrated third-party services via APIs, including Yandex Maps and email notification services.',
+                        'I built websites and admin panels from scratch for midsize and large regional businesses, including pharmacy chains and retailers. I integrated Yandex Maps and email notifications via APIs.',
                         'I introduced Git and Scrum to the team. I onboarded new hires, walked them through the codebase and helped them with their first tasks.'
                     ]
                 }
@@ -386,7 +385,7 @@ const translations: Record<Lang, Translations> = {
                 {
                     slug: 'partyside',
                     summary: 'Browser games',
-                    contribution: 'I build the frontend and backend for real-time games. Players create a room and share a code so friends can join from their browsers.',
+                    contribution: 'I build the client and server for real-time browser games using React, Node.js and Socket.IO.',
                     icon: <img src={partySideLogo} alt="" width="40" height="40" />,
                     title: PARTYSIDE.title,
                     role: 'FullStack Developer',
@@ -399,7 +398,7 @@ const translations: Record<Lang, Translations> = {
                     slug: '6seniors',
                     shortTitle: '6Seniors',
                     summary: 'JavaScript mentoring',
-                    contribution: 'I taught JavaScript, React and NestJS in live sessions. I built an attendance dashboard for mentors and worked on the platform’s backend.',
+                    contribution: 'I taught JavaScript, React and NestJS. I built an attendance dashboard and improved the platform’s backend.',
                     icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
                     title: '6Seniors · JS Mentoring from Scratch',
                     role: 'Mentor / FullStack Developer',
@@ -411,12 +410,12 @@ const translations: Record<Lang, Translations> = {
                 {
                     slug: 'manipula',
                     summary: 'Bot MVP in one week',
-                    contribution: 'I led the team through the first release. Clients can book appointments in Telegram, and salon staff can manage the schedule in the admin panel.',
+                    contribution: 'My team and I launched a Telegram booking bot for a massage studio in one week.',
                     icon: <img src={manipulaLogo} alt="" width="40" height="40" />,
                     title: 'ManipulA',
                     role: 'TeamLead',
                     period: 'Dec 2025 — Present',
-                    desc: 'Telegram bot for a massage salon with booking, scheduling and admin panel. MVP launched in one week with a full team workflow.',
+                    desc: 'Clients book appointments in Telegram, and the massage studio manages its schedule in an admin panel.',
                     tags: ['NestJS', 'React', 'PostgreSQL', 'Docker', 'Telegram Bot API']
                 },
                 {
@@ -586,8 +585,7 @@ const translations: Record<Lang, Translations> = {
                     period: 'Янв 2021 — Июл 2021',
                     current: false,
                     bullets: [
-                        'С нуля разрабатывал сайты и админ-панели для среднего и крупного регионального бизнеса, включая аптечные сети и магазины.',
-                        'Интегрировал внешние сервисы через API, в том числе Яндекс Карты и сервисы email-уведомлений.',
+                        'С нуля разрабатывал сайты и админ-панели для среднего и крупного регионального бизнеса, включая аптечные сети и магазины. Через API подключал Яндекс Карты и email-уведомления.',
                         'Внедрил в команде Git и Scrum. Занимался онбордингом новых сотрудников, знакомил их с кодовой базой и помогал с первыми задачами.'
                     ]
                 }
@@ -602,7 +600,7 @@ const translations: Record<Lang, Translations> = {
                 {
                     slug: 'partyside',
                     summary: 'Игры в браузере',
-                    contribution: 'Разрабатываю клиент и сервер для игр в реальном времени. Игрок создаёт комнату и делится кодом с друзьями, чтобы они могли подключиться в браузере.',
+                    contribution: 'Разрабатываю клиент и сервер браузерных игр в реальном времени на React, Node.js и Socket.IO.',
                     icon: <img src={partySideLogo} alt="" width="40" height="40" />,
                     title: PARTYSIDE.title,
                     role: 'FullStack Developer',
@@ -615,7 +613,7 @@ const translations: Record<Lang, Translations> = {
                     slug: '6seniors',
                     shortTitle: '6Seniors',
                     summary: 'Менторинг по JavaScript',
-                    contribution: 'Вёл прямые эфиры по JavaScript, React и NestJS. Создал для менторов панель учёта посещаемости и доработал бэкенд платформы.',
+                    contribution: 'Вёл занятия по JavaScript, React и NestJS. Создал панель посещаемости и доработал бэкенд платформы.',
                     icon: <img src={sixSeniorsLogo} alt="" width="40" height="40" />,
                     title: '6Seniors · JS-менторинг с нуля',
                     role: 'Ментор / FullStack Developer',
@@ -627,12 +625,12 @@ const translations: Record<Lang, Translations> = {
                 {
                     slug: 'manipula',
                     summary: 'MVP бота за неделю',
-                    contribution: 'Руководил командой при запуске первой версии. Клиенты записываются через Telegram, а сотрудники салона управляют расписанием в админ-панели.',
+                    contribution: 'За неделю с командой запустил Telegram-бота для записи на массаж.',
                     icon: <img src={manipulaLogo} alt="" width="40" height="40" />,
                     title: 'ManipulA',
                     role: 'TeamLead',
                     period: 'Дек 2025 — н.в.',
-                    desc: 'Telegram-бот для массажного салона с бронированием, расписанием и админ-панелью. MVP запущен за неделю.',
+                    desc: 'Клиенты записываются через Telegram, а сотрудники массажного салона управляют расписанием в админ-панели.',
                     tags: ['NestJS', 'React', 'PostgreSQL', 'Docker', 'Telegram Bot API']
                 },
                 {
