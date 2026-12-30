@@ -296,25 +296,19 @@ const translations: Record<Lang, Translations> = {
             title: 'Who I am',
             p1: (
                 <>
-                    I’ve been building software professionally since 2021. As a <strong>Forward Deployed Engineer</strong>, I work directly with clients to decide what to automate. I build the
-                    solution, roll it out and support it after launch.
+                    As a <strong>Forward Deployed Engineer</strong>, I work with clients to identify which processes to automate. I take the product from design to launch and support it in production.
                 </>
             ),
             p2: (
                 <>
-                    As a <strong>FullStack Developer</strong>, I build interfaces, APIs and databases. As a <strong>TeamLead</strong>, I help the team plan releases, review code and make architectural
-                    decisions.
+                    As a <strong>FullStack Developer</strong>, I design and build interfaces and APIs. I’ve led two teams as a <strong>TeamLead</strong> and mentored 15+ developers.
                 </>
             ),
-            p3: (
-                <>
-                    I started coding at 14 and have spent over four years building web applications with TypeScript, React, Next.js and Node.js. In 2024, I earned a bachelor’s degree in Fundamental
-                    Computer Science and Information Technology <strong>with honors</strong>.
-                </>
-            ),
+            p3: <>I build web applications with TypeScript, React, Next.js and Node.js. I tailor AI coding agents to each project’s architecture and build plugins for OpenCode.</>,
             speakingAndMentoring: (
                 <>
-                    I’ve mentored new developers. I give technical talks and share what I learn on my{' '}
+                    I started coding at 14. In 2024, I earned a bachelor’s degree in Fundamental Computer Science and Information Technology <strong>with honors</strong>. I give technical talks and
+                    share what I learn on my{' '}
                     <a href="https://t.me/s/edcore_blog" target="_blank" rel="noopener noreferrer">
                         Telegram channel
                     </a>
@@ -517,25 +511,20 @@ const translations: Record<Lang, Translations> = {
             title: 'Кто я',
             p1: (
                 <>
-                    С 2021 года занимаюсь коммерческой разработкой. Как <strong>Forward Deployed Engineer</strong> работаю напрямую с заказчиком. Вместе определяем, что стоит автоматизировать, а я
-                    отвечаю за реализацию, внедрение и поддержку.
+                    Как <strong>Forward Deployed Engineer</strong> вместе с заказчиком определяю, какие процессы стоит автоматизировать. Веду продукт от проектирования до запуска и отвечаю за его
+                    поддержку.
                 </>
             ),
             p2: (
                 <>
-                    Как <strong>FullStack Developer</strong> создаю интерфейсы, пишу API и проектирую базы данных. В роли <strong>TeamLead</strong> помогаю команде планировать релизы, провожу ревью
-                    кода и отвечаю за архитектуру.
+                    Как <strong>FullStack Developer</strong> проектирую и разрабатываю интерфейсы и API. В роли <strong>TeamLead</strong> руководил двумя командами. Был наставником для 15+ учеников.
                 </>
             ),
-            p3: (
-                <>
-                    Начал программировать в 14 лет. Больше четырёх лет создаю веб-приложения на TypeScript, React, Next.js и Node.js. В 2024 году <strong>с отличием</strong> окончил бакалавриат по
-                    направлению «Фундаментальная информатика и информационные технологии».
-                </>
-            ),
+            p3: <>Создаю веб-приложения на TypeScript, React, Next.js и Node.js. Адаптирую ИИ-агентов под архитектуру проекта и пишу плагины для OpenCode.</>,
             speakingAndMentoring: (
                 <>
-                    Помогал новичкам освоить веб-разработку. Выступаю с техническими докладами и веду{' '}
+                    Начал программировать в 14 лет. В 2024 году <strong>с отличием</strong> окончил бакалавриат по направлению «Фундаментальная информатика и информационные технологии». Выступаю с
+                    техническими докладами и веду{' '}
                     <a href="https://t.me/s/edcore_blog" target="_blank" rel="noopener noreferrer">
                         Telegram-канал
                     </a>
