@@ -346,7 +346,7 @@ const translations: Record<Lang, Translations> = {
                         'I lead the engineering and content teams and agree on product priorities with the client.',
                         'I own the architecture, development, integrations (Alfa-Bank, Yandex Delivery, DaData and others), rollout and support of an online industrial tool store.',
                         'I define how we use AI coding agents. I translate the project architecture into rules for code organization and interactions between modules.',
-                        'I built a bot that standardizes supplier price lists and combines them into a single Excel file so content managers can manage products.',
+                        'I built a bot that converts supplier price lists to a standard Excel template. Content managers now spend less time preparing data for upload to the site.',
                         'I optimized image and JavaScript loading on the homepage. In mobile Lighthouse tests, LCP fell from 2.96 to 2.13\u00a0s and the performance score rose from 83 to 99. I also improved search visibility through technical SEO.'
                     ]
                 },
@@ -561,7 +561,7 @@ const translations: Record<Lang, Translations> = {
                         'Руковожу командами разработки и контента. Согласую с заказчиком приоритеты развития интернет-магазина.',
                         'Отвечаю за архитектуру, разработку, внедрение (Альфа-Банк, Яндекс Доставка, DaData и т. д.) и поддержку интернет-магазина промышленного инструмента.',
                         'Выстраиваю процесс разработки с ИИ-агентами. На основе архитектуры проекта формулирую для них правила организации кода и взаимодействия модулей.',
-                        'Разработал для контент-менеджеров бота, который приводит прайс-листы поставщиков к единому формату и объединяет их в один Excel-файл для управления товарами.',
+                        'Разработал бота, который приводит прайсы поставщиков к единому Excel-шаблону. В результате контент-менеджеры тратят меньше времени на подготовку данных к загрузке на сайт.',
                         'Оптимизировал загрузку изображений и JavaScript на главной странице. В мобильном Lighthouse снизил LCP с 2,96 до 2,13\u00a0с и повысил оценку Performance с 83 до 99 баллов. Улучшил видимость сайта в поисковой выдаче за счёт технического SEO.'
                     ]
                 },
